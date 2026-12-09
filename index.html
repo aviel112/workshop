@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה זה באמת? · סדנה לעובדים עם אביאל עמירה</title>
+<meta name="description" content="סדנה של שעה לעובדים: מביאים את האוכל מהמשרד ומגלים כמה קלוריות, חלבון וכסף יש בו. במשרד, בזום או ביום בריאות.">
+<meta property="og:title" content="כמה זה באמת? · סדנה לעובדים">
+<meta property="og:description" content="שעה אחת, אוכל אמיתי מהמשרד שלכם, ומספרים שאף אחד לא ישכח.">
+<meta property="og:image" content="img/aviel.jpg">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE6;
+  --paper-2:#EAE4D7;
+  --ink:#16140F;
+  --ink-2:#4A453B;
+  --tag:#FFD329;
+  --red:#C8261B;
+  --white:#FFFDF8;
+  --line:#D6CEBD;
+  --display:'Karantina', 'Assistant', sans-serif;
+  --body:'Assistant', system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.6;font-variant-numeric:tabular-nums}
+::selection{background:var(--tag);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand span{font-weight:400;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--ink);color:var(--white);font:700 1.05rem/1 var(--body);padding:1rem 1.6rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .4s var(--ease),background .2s}
+.btn:hover{background:#000;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.small{padding:.7rem 1.1rem;font-size:.95rem}
+.btn[aria-busy=true]{opacity:.7;pointer-events:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(1.5rem,5vw,4rem) clamp(3rem,7vw,6rem)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(4.2rem,11vw,6rem);line-height:.9;letter-spacing:-.01em}
+h1 mark{background:var(--tag);color:inherit;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:clamp(1.2rem,2.2vw,1.4rem);line-height:1.55;max-width:34ch;margin-top:1.4rem;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.4rem;color:var(--ink-2);font-weight:600;font-size:1rem;list-style:none}
+.facts li{display:flex;align-items:center;gap:.45rem}
+.facts svg{width:18px;height:18px;flex:none}
+.hero .cta{margin-top:2rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.hero .cta small{color:var(--ink-2);font-size:.95rem}
+.photo{position:relative}
+.photo img{width:100%;height:auto;max-height:72vh;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:20px;box-shadow:0 30px 60px -30px rgba(22,20,15,.45)}
+.shelf{position:absolute;inset-inline-start:-1.4rem;bottom:1.6rem;background:var(--tag);padding:.7rem 1rem .8rem;border-radius:6px;box-shadow:0 12px 24px -10px rgba(22,20,15,.4);transform:rotate(-3deg)}
+.shelf b{display:block;font-weight:800;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.shelf span{font-size:.85rem;font-weight:700}
+
+/* sections */
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,6vw,4rem);line-height:.95;max-width:16ch;text-wrap:balance}
+.sub{color:var(--ink-2);max-width:56ch;margin-top:1rem}
+
+/* receipt */
+.how{background:var(--paper-2)}
+.how .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.receipt{background:var(--white);padding:2rem 1.8rem 2.6rem;position:relative;box-shadow:0 24px 50px -28px rgba(22,20,15,.5);
+  --z:12px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;
+  transform:rotate(.8deg);transform-origin:top center}
+.receipt header{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:1rem;margin-bottom:.6rem}
+.receipt header b{font-family:var(--display);font-size:2rem;line-height:1}
+.receipt header p{font-size:.9rem;color:var(--ink-2)}
+.row{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding-block:1.1rem;border-bottom:1px dashed var(--line)}
+.row time{font-weight:800;font-size:.95rem;color:var(--red);padding-top:.15rem;white-space:nowrap}
+.row h3{font-size:1.2rem;font-weight:800;line-height:1.3}
+.row p{grid-column:2;color:var(--ink-2);font-size:1.02rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.1rem;font-weight:800}
+.total b{font-size:1.5rem;line-height:1}
+
+/* proof */
+.proof .tags{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem}
+.tagcard{background:var(--tag);border-radius:6px;padding:1rem 1.2rem 1.1rem;min-width:11rem;box-shadow:0 14px 26px -16px rgba(22,20,15,.55)}
+.tagcard:nth-child(2){transform:rotate(1.5deg)}
+.tagcard:nth-child(3){transform:rotate(-1.2deg)}
+.tagcard b{display:block;font-weight:800;font-size:3rem;line-height:1;letter-spacing:-.03em}
+.tagcard span{font-weight:700;font-size:.95rem}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.who p+p{margin-top:1rem}
+.who strong{font-weight:800}
+
+/* takeaway + formats */
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+.lists h2{font-size:clamp(2.2rem,4.5vw,3rem)}
+.check{list-style:none;margin-top:1.6rem}
+.check li{display:grid;grid-template-columns:28px 1fr;gap:.8rem;padding-block:.95rem;border-top:1px solid var(--line)}
+.check li:last-child{border-bottom:1px solid var(--line)}
+.check svg{width:24px;height:24px;margin-top:.2rem}
+.check b{display:block;font-weight:800}
+.check span{color:var(--ink-2);font-size:1.02rem}
+
+/* form */
+.book{background:var(--ink);color:var(--white)}
+.book .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.book h2{color:var(--white)}
+.book .sub{color:#CFC8B8}
+.book .wa{margin-top:1.6rem;color:#CFC8B8;font-size:1rem}
+.book .wa a{color:var(--tag);font-weight:700}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:.98rem}
+label small{font-weight:400;color:#B9B2A2}
+input,select,textarea{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--white);border:2px solid transparent;border-radius:10px;padding:.8rem .95rem;width:100%;transition:border-color .2s}
+textarea{min-height:5.5rem;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6E685C}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tag)}
+[aria-invalid=true]{border-color:#FF7A6E}
+.err{color:#FF9C92;font-size:.9rem;min-height:1.2em}
+form .btn{grid-column:1/-1;background:var(--tag);color:var(--ink);font-size:1.15rem;padding:1.15rem}
+form .btn:hover{background:#FFDD55}
+.fine{grid-column:1/-1;color:#B9B2A2;font-size:.9rem}
+#done{background:var(--white);color:var(--ink);border-radius:16px;padding:2rem}
+#done h3{font-family:var(--display);font-size:2.6rem;line-height:1}
+#done p{margin-top:.6rem}
+#done .btn{margin-top:1.2rem}
+
+footer{padding-block:2rem;color:var(--ink-2);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* motion: the receipt prints once */
+@media (prefers-reduced-motion:no-preference){
+  .receipt .row,.receipt .total{opacity:1;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .receipt:not(.on) .row,.js .receipt:not(.on) .total{opacity:0;transform:translateY(-8px)}
+  .receipt .row:nth-of-type(2){transition-delay:.15s}
+  .receipt .row:nth-of-type(3){transition-delay:.3s}
+  .receipt .total{transition-delay:.45s}
+}
+
+@media (max-width:860px){
+  .hero,.how .grid,.who,.lists,.book .grid{grid-template-columns:1fr}
+  .photo{max-width:420px;order:-1;margin-inline:auto;width:100%}
+  .photo img{aspect-ratio:1/1;object-position:50% 25%}
+  .shelf{inset-inline-start:auto;inset-inline-end:-.4rem;bottom:1rem}
+  .top .btn{display:none}
+}
+@media (max-width:520px){
+  form{grid-template-columns:1fr}
+  .tagcard{min-width:0;flex:1 1 40%}
+  .receipt{padding-inline:1.2rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#FFD329"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#16140F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.2a3 3 0 010 5.6M17.5 14.3c1.8.6 3 2.2 3.5 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <div class="brand">אביאל עמירה <span>· סדנאות לחברות</span></div>
+  <a class="btn small" href="#book">לתאם סדנה</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>כמה זה <mark>באמת?</mark></h1>
+      <p class="lede">סדנה של שעה לעובדים שלכם. מביאים את מה שבאמת אוכלים במשרד, מהמטבחון ועד הזמנת הצהריים, ומגלים ביחד כמה קלוריות, חלבון וכסף יש בכל דבר.</p>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>60 דקות</li>
+        <li><svg aria-hidden="true"><use href="#i-people"/></svg>עד 80 משתתפים</li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>במשרד, בזום או ביום בריאות</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="#book">לתאם סדנה לצוות</a>
+        <small>חוזר אליכם תוך יום עבודה</small>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="img/aviel.jpg" alt="אביאל עמירה, מאמן כושר, מדבר למצלמה" width="900" height="1600" fetchpriority="high">
+      <div class="shelf" aria-hidden="true"><b>373 אלף</b><span>צפיות בריל אחד</span></div>
+    </figure>
+  </div>
+
+  <section class="how" aria-labelledby="how-h">
+    <div class="wrap grid">
+      <div>
+        <h2 id="how-h">שעה אחת, בלי הרצאה משעממת</h2>
+        <p class="sub">אף אחד לא יושב ומקשיב לשקפים. כל שולחן משחק, מנחש, מתווכח וצוחק, ויוצא עם מספרים שהוא יזכור בפעם הבאה שהוא פותח את המקרר במטבחון.</p>
+      </div>
+      <article class="receipt" id="receipt" aria-label="מבנה הסדנה">
+        <header><b>כמה זה באמת?</b><p>סדנה לצוות · 60 דק׳</p></header>
+        <div class="row">
+          <time>0:00–0:20</time>
+          <h3>משחק הניחושים</h3>
+          <p>על השולחן מוצרים מהמטבחון שלכם. כל קבוצה מנחשת קלוריות, חלבון ומחיר, ואז הופכים את התווית.</p>
+        </div>
+        <div class="row">
+          <time>0:20–0:45</time>
+          <h3>צהריים בעבודה</h3>
+          <p>מה לבחור בקפיטריה, בהזמנה למשרד ובאירוע צוות, בלי לוותר על כלום ובלי לספור כל ביס.</p>
+        </div>
+        <div class="row">
+          <time>0:45–1:00</time>
+          <h3>כל מה שרציתם לשאול מאמן</h3>
+          <p>שאלות פתוחות מהצוות, עם תשובות ישירות ומספרים.</p>
+        </div>
+        <div class="total"><span>סה״כ</span><b>60 דק׳</b></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="proof" aria-labelledby="who-h">
+    <div class="wrap who">
+      <div>
+        <h2 id="who-h">המאמן של המספרים</h2>
+        <div class="tags">
+          <div class="tagcard"><b>373</b><span>אלף צפיות</span></div>
+          <div class="tagcard"><b>302</b><span>אלף צפיות</span></div>
+          <div class="tagcard"><b>176</b><span>אלף צפיות</span></div>
+        </div>
+      </div>
+      <div>
+        <p>אני <strong>אביאל עמירה</strong>, מאמן כושר מראשון לציון. אני לא מאמן מהצד: אני מתאמן יחד עם המתאמנים שלי במכון, ובונה להם תפריט שאפשר לחיות איתו.</p>
+        <p>ברשתות אני מוכר בעיקר בזכות סרטונים על מספרים: כמה קלוריות יש באמת בארוחה, כמה עולה גרם חלבון בסופר, ומה ההבדל בין שני מוצרים שנראים אותו דבר. שלושה מהם הגיעו יחד ליותר מ-850 אלף צפיות.</p>
+        <p>את אותו משחק אני מביא אליכם למשרד, עם האוכל שלכם.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="take-h" style="padding-top:0">
+    <div class="wrap lists">
+      <div>
+        <h2 id="take-h">מה העובדים לוקחים הביתה</h2>
+        <ul class="check">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>מדריך אוכל בחוץ</b><span>מה להזמין במסעדה, באירוע ובחופשה, בקובץ אחד לטלפון.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>ספר מתכונים</b><span>ארוחות מהירות עם הרבה חלבון, שמתאימות גם לקופסה לעבודה.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>הנחה לליווי אישי</b><span>מי שרוצה להמשיך מקבל הטבה לעובדי החברה בלבד.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h2>איך זה עובד אצלכם</h2>
+        <ul class="check">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>במשרד</b><span>בחדר ישיבות או במטבחון. אני מגיע עם הציוד, אתם עם הצוות.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>בזום</b><span>לצוותים מפוזרים. המשחק עובד גם דרך המסך, עם סקר חי.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>ביום בריאות או בכנס</b><span>תחנה או הרצאה כחלק מאירוע גדול יותר.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-h">
+    <div class="wrap grid">
+      <div>
+        <h2 id="book-h">בואו נקבע תאריך</h2>
+        <p class="sub">משאירים פרטים, ואני חוזר אליכם עם הצעת מחיר ותאריכים פנויים. בלי התחייבות.</p>
+        <p class="wa">מעדיפים לדבר עכשיו? <a href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%93%D7%A0%D7%94%20%D7%9C%D7%97%D7%91%D7%A8%D7%95%D7%AA">כתבו לי בוואטסאפ</a></p>
+      </div>
+      <div>
+        <form id="lead" novalidate>
+          <div class="f"><label for="name">שם מלא</label><input id="name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+          <div class="f"><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-1234567" required><span class="err" aria-live="polite"></span></div>
+          <div class="f"><label for="company">חברה</label><input id="company" name="company" autocomplete="organization" required><span class="err" aria-live="polite"></span></div>
+          <div class="f"><label for="role">תפקיד <small>(לא חובה)</small></label><input id="role" name="role" autocomplete="organization-title" placeholder="משאבי אנוש, רווחה, מנכ״ל"><span class="err"></span></div>
+          <div class="f full"><label for="size">כמה עובדים ישתתפו?</label>
+            <select id="size" name="size" required>
+              <option value="">לבחור</option>
+              <option>עד 15</option>
+              <option>15–40</option>
+              <option>40–80</option>
+              <option>יותר מ-80</option>
+            </select><span class="err" aria-live="polite"></span></div>
+          <div class="f full"><label for="when">מתי ואיפה? <small>(לא חובה)</small></label><textarea id="when" name="when" placeholder="למשל: יום בריאות בפברואר, משרד בתל אביב"></textarea><span class="err"></span></div>
+          <button class="btn" type="submit">שלחו לי הצעת מחיר</button>
+          <p class="fine">הפרטים מגיעים רק אליי, ולא נשלח אליכם דיוור.</p>
+        </form>
+        <div id="done" hidden role="status">
+          <h3>קיבלתי, תודה!</h3>
+          <p>אחזור אליכם עם הצעת מחיר ותאריכים תוך יום עבודה. אם דחוף, אפשר לכתוב לי ישר בוואטסאפ.</p>
+          <a class="btn" href="https://wa.me/972537718200">לוואטסאפ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>אביאל עמירה · מאמן כושר, ראשון לציון</span>
+  <a href="https://www.instagram.com/avielife1/">@avielife1</a>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const LEAD_URL = 'https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec';
+
+const receipt = document.getElementById('receipt');
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { receipt.classList.add('on'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(receipt);
+
+const form = document.getElementById('lead');
+const rules = {
+  name: v => v.trim().length >= 2 || 'כתבו שם',
+  phone: v => /^0\d{8,9}$/.test(v.replace(/[\s-]/g, '')) || 'מספר טלפון ישראלי, למשל 050-1234567',
+  company: v => v.trim().length >= 2 || 'כתבו את שם החברה',
+  size: v => !!v || 'בחרו כמה עובדים'
+};
+const check = el => {
+  if (!rules[el.name]) return true;
+  const r = rules[el.name](el.value);
+  const bad = r !== true;
+  el.setAttribute('aria-invalid', bad);
+  el.parentElement.querySelector('.err').textContent = bad ? r : '';
+  return !bad;
+};
+form.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => {
+  if (el.getAttribute('aria-invalid') === 'true') check(el);
+}));
+
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const fields = [...form.querySelectorAll('input,select')];
+  const ok = fields.map(check).every(Boolean);
+  if (!ok) { fields.find(f => f.getAttribute('aria-invalid') === 'true').focus(); return; }
+  const btn = form.querySelector('button');
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = 'שולח…';
+  const d = Object.fromEntries(new FormData(form));
+  const payload = {
+    api: 'lead',
+    funnel: 'corporate-workshop',
+    name: d.name.trim(),
+    phone: d.phone.replace(/[\s-]/g, ''),
+    notes: `סדנה לחברה · ${d.company.trim()}${d.role.trim() ? ' · ' + d.role.trim() : ''} · ${d.size} עובדים${d.when.trim() ? ' · ' + d.when.trim() : ''}`
+  };
+  try {
+    await fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+  } catch (_) {}
+  form.hidden = true;
+  document.getElementById('done').hidden = false;
+});
+</script>
+</body>
+</html>
