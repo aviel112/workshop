@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>תסריט הסדנה · כמה זה באמת?</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body{padding:44px 0 90px}
+.eyebrow{color:var(--gold);font-weight:700;font-size:15px}
+.lead{color:var(--mut2);margin-top:10px;max-width:56ch}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-top:26px;padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;text-decoration:none;color:var(--mut2);font-size:14.5px;padding:6px 12px;border-radius:999px}
+nav.toc a:hover{background:var(--soft2);color:var(--fg)}
+nav.toc time{color:var(--gold);font-weight:700;margin-left:6px}
+section{padding-top:52px;scroll-margin-top:60px}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.head time{color:var(--gold);font-weight:800;font-size:18px}
+.screen{color:var(--mut);font-size:15px;margin-top:8px}
+.screen b{color:var(--mut2);font-weight:600}
+.say{margin-top:16px;border-right:3px solid var(--gold);padding:4px 18px 4px 0;font-size:19px;line-height:1.6;color:#f2f2f7}
+.say p+p{margin-top:10px}
+.do{margin-top:14px;list-style:none}
+.do li{position:relative;padding:6px 22px 6px 0;color:var(--mut2);font-size:16px}
+.do li:before{content:"";position:absolute;right:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.keys .card b{display:block;color:var(--gold);font-size:30px;font-weight:800;line-height:1}
+.keys .card h3{margin-top:10px}
+.keys .card p{color:var(--mut);font-size:15px;margin-top:6px}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.prods .card{padding:18px 20px}
+.prods .top{display:flex;gap:14px;align-items:center}
+.prods img{width:56px;height:56px;object-fit:contain;flex:none}
+.prods h3{font-size:17px}
+.prods .nums{color:var(--gold);font-size:14px;font-weight:700}
+.prods p{margin-top:10px;font-size:15.5px;color:#e5e5ea;line-height:1.55}
+.prods .def{font-size:12px;color:#111;background:var(--gold);border-radius:999px;padding:2px 8px;font-weight:700;margin-right:6px;vertical-align:2px}
+.qa{list-style:none;margin-top:14px}
+.qa li{padding:16px 0;border-bottom:1px solid var(--line)}
+.qa b{display:block;font-size:17px}
+.qa span{display:block;color:var(--mut2);margin-top:4px;font-size:16px}
+.note{margin-top:16px;color:var(--mut);font-size:15px}
+.tip{background:var(--soft);border-radius:18px;padding:16px 20px;margin-top:16px;font-size:15.5px;color:var(--mut2)}
+.tip b{color:var(--fg)}
+@media (max-width:720px){.keys,.prods{grid-template-columns:1fr}.say{font-size:18px}}
+@media print{
+  :root{--bg:#fff;--fg:#000;--mut:#555;--mut2:#222;--soft:#f3f3f3;--soft2:#eee;--line:#ddd;--gold:#9a7330}
+  body{padding:0;font-size:13px}nav.toc,.noprint{display:none}
+  .say{font-size:14.5px;color:#000}section{padding-top:22px;break-inside:avoid-page}
+  .prods .card,.keys .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">ערכה פנימית · התסריט שלך</p>
+  <h1>מה אומרים <em>בשעה הזאת</em></h1>
+  <p class="lead">דקה אחרי דקה, לפי סדר המצגת. הקו הזהוב זה מה שאומרים בקול. לא צריך לשנן, רק להכיר את הרעיון ולהגיד במילים שלך. כל המספרים כאן מהתוויות ומהמאגר, אז אפשר לסמוך עליהם.</p>
+  <p class="noprint" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">חזרה לערכה</a><button class="btn" onclick="print()">הדפסה</button></p>
+
+  <nav class="toc" aria-label="חלקי הסדנה">
+    <a href="#keys">3 הדברים</a><a href="#open"><time>0:00</time>פתיחה</a><a href="#game"><time>0:03</time>המשחק</a><a href="#lunch"><time>0:20</time>צהריים</a><a href="#qa"><time>0:45</time>שאלות</a><a href="#close"><time>0:55</time>סגירה</a><a href="#modes">זום, יום בריאות, אתגר</a><a href="#trouble">כשמשהו משתבש</a>
+  </nav>
+
+  <section id="keys">
+    <h2>3 הדברים שכל אחד <em>יוצא איתם</em></h2>
+    <p class="mut" style="margin-top:6px">כל השעה נבנית סביבם. אם נשאר להם רק זה בראש, הסדנה הצליחה.</p>
+    <div class="keys">
+      <div class="card"><b>1</b><h3>קודם חלבון</h3><p>מה שמחזיק אתכם שבעים זה לא "מעט קלוריות", זה חלבון. יופלה GO מול יופלה תות: אותו מחיר, פי ארבעה חלבון.</p></div>
+      <div class="card"><b>2</b><h3>לא שותים סוכר</h3><p>פחית קולה זה 9 כפיות סוכר שלא משביעות בכלל. זירו, מים או סודה, וזה כבר ניצחון.</p></div>
+      <div class="card"><b>3</b><h3>החלפה אחת, לא דיאטה</h3><p>שניצל ופתיתים מול חזה עוף ואורז: 354 קלוריות פחות ויותר חלבון. אותו מגש בקפיטריה.</p></div>
+    </div>
+  </section>
+
+  <section id="open">
+    <div class="head"><time>0:00–0:03</time><h2>פתיחה</h2></div>
+    <p class="screen"><b>על המסך:</b> שקף הפתיחה "כמה זה באמת?", ואז "איך משחקים".</p>
+    <div class="say">
+      <p>"תודה שבאתם. אני אביאל, ולפני שהייתי מאמן עבדתי כמפתח תוכנה בסטארט-אפ. אז אני מכיר את זה מבפנים: ישיבה בעשר, עוד אחת בשתיים, ובאמצע קופצים למטבחון ולוקחים משהו קטן."</p>
+      <p>"היום אני מאמן ומפתח גוף טבעי, ואני לא בא להגיד לכם מה אסור לאכול. אני בא לשחק איתכם. כל שולחן זאת קבוצה, אני מרים מוצר שכולכם מכירים, אתם כותבים כמה קלוריות יש בו, ואז הופכים את התווית."</p>
+      <p>"השולחן שהכי קרוב מקבל נקודה, ולשולחן המנצח יש פרס בסוף. יאללה, תתמנו מישהו שכותב."</p>
+    </div>
+    <ul class="do">
+      <li>לחכות שכל שולחן ימנה כותב. זה שובר את הקרח לבד.</li>
+      <li>לא להתנצל ולא להסביר למה כדאי לאכול בריא. המשחק עושה את זה.</li>
+    </ul>
+  </section>
+
+  <section id="game">
+    <div class="head"><time>0:03–0:20</time><h2>משחק הניחושים</h2></div>
+    <p class="screen"><b>על המסך:</b> מוצר, טיימר, ואז לחיצה אחת חושפת את המספר, החלבון, הסוכר, המחיר ודקות ההליכה.</p>
+    <ul class="do">
+      <li>הסדר בכל מוצר: מרימים את המוצר האמיתי ביד, שואלים, 20 שניות, "דפים למעלה", מסתכלים מי הכי קרוב, חושפים.</li>
+      <li>אחרי החשיפה רק משפט אחד או שניים. הכרטיסים למטה הם מה להגיד. לא כולם, תבחר מה שמרגיש טבעי.</li>
+      <li>אחרי 4 מוצרים לוחצים S ומראים ניקוד. זה מחזיר את האנרגיה.</li>
+      <li>דקות ההליכה הן לאדם של 70 ק"ג. אם שואלים, להגיד את זה.</li>
+    </ul>
+    <div class="tip"><b>הרגע הכי חזק:</b> לשים את יופלה תות ויופלה GO אחד אחרי השני. אנשים בטוחים שהתות בריא יותר. ההפתעה הזאת זה הדבר הראשון שהם יספרו בבית.</div>
+    <p class="note">מסומן "ברירת מחדל" = 8 המוצרים שהמשחק בוחר לבד. אפשר להחליף לפי מה שיש במטבחון שלהם.</p>
+    <div class="prods" id="prods"></div>
+    <div class="say" style="margin-top:22px">
+      <p>מעבר לצהריים: "עד עכשיו דיברנו על הנשנוש הקטן. אבל רוב הקלוריות של יום עבודה לא באות מהמטבחון, הן באות מהצהריים. בואו נראה."</p>
+    </div>
+  </section>
+
+  <section id="lunch">
+    <div class="head"><time>0:20–0:45</time><h2>צהריים בעבודה</h2></div>
+    <p class="screen"><b>על המסך:</b> שלוש השוואות. כל צד נחשף בנפרד, ואז הזוכה נדלק.</p>
+    <ul class="do">
+      <li>לפני כל חשיפה לשאול את החדר: "מי חושב שהצד הימני גדול יותר? ידיים." זה משאיר אותם במשחק.</li>
+      <li>אחרי כל השוואה לשאול: "מה אצלכם בקפיטריה?" ולתת לשניים שלושה לענות. כאן הם מתחילים לדבר על עצמם.</li>
+    </ul>
+    <h3 style="margin-top:26px">בקפיטריה</h3>
+    <div class="say">
+      <p>"שניצל ופתיתים: 942 קלוריות. אותו מגש, רק חזה עוף בגריל ואורז עם סלט: 588. הוצאתם 354 קלוריות וקיבלתם יותר חלבון, 68 גרם במקום 56. לא ויתרתם על צהריים, החלפתם שני דברים."</p>
+      <p>"עכשיו תכפילו בחמישה ימים: 1,770 קלוריות בשבוע. בלי דיאטה, בלי לספור כלום."</p>
+    </div>
+    <h3 style="margin-top:26px">בהזמנה למשרד</h3>
+    <div class="say">
+      <p>"פיתה פלאפל: 606 קלוריות ו-21 גרם חלבון. צלחת שווארמה הודו עם סלט וטחינה: 467 קלוריות ו-65 גרם חלבון. פחות קלוריות ופי שלושה חלבון. כשמזמינים לכל הצוות, מספיק שמישהו יבחר את הצלחת."</p>
+    </div>
+    <h3 style="margin-top:26px">בפגישה של ארבע</h3>
+    <div class="say">
+      <p>"קרקרים, צהובה ואגוזים על השולחן: 500 קלוריות. זאת ארוחה שלמה שאף אחד לא קורא לה ארוחה. יוגורט חלבון וקופסת תות: 179 קלוריות, ואותו חלבון."</p>
+      <p>"וזה טיפ למי שמזמין את הכיבוד: תוסיפו יוגורטים חלבון ופירות להזמנה. אנשים לוקחים מה שקרוב אליהם."</p>
+    </div>
+    <ul class="do">
+      <li>כאן משתלב משפט אחד מהחיים שלך: מה אתה אוכל ביום עמוס, או מה היה בהייטק. רק אם זה אמיתי ובא לך טבעי.</li>
+    </ul>
+  </section>
+
+  <section id="qa">
+    <div class="head"><time>0:45–0:55</time><h2>שאלות פתוחות</h2></div>
+    <p class="screen"><b>על המסך:</b> "שאלות פתוחות".</p>
+    <div class="say"><p>"כל מה שרציתם לשאול מאמן ולא היה לכם את מי. אין שאלה מטופשת."</p></div>
+    <ul class="do">
+      <li>אם שקט: "מה הכי הפתיע אתכם היום?" תמיד מישהו עונה יופלה או קולה.</li>
+      <li>שאלה רפואית (סוכרת, לחץ דם, תרופות, הריון): "זאת שאלה לרופא שלך, אני לא רוצה לנחש על הבריאות שלך." ולהמשיך.</li>
+      <li>מישהו שרוצה לדבר על עצמו עשר דקות: "נדבר על זה אחרי, אני נשאר."</li>
+    </ul>
+    <h3 style="margin-top:22px">השאלות שכמעט תמיד עולות</h3>
+    <ul class="qa">
+      <li><b>"אוכל אחרי שמונה בערב משמין?"</b><span>מה שקובע זה כמה אכלתם בכל היום, לא השעה. הבעיה בערב היא שרעבים ועייפים, ואז לא בוחרים. ארוחת צהריים טובה פותרת חצי מזה.</span></li>
+      <li><b>"קולה זירו זה בסדר?"</b><span>מבחינת קלוריות, אפס. אם זה מה שמחליף את הפחית הרגילה, זה צעד טוב. מים זה עוד יותר טוב.</span></li>
+      <li><b>"כמה חלבון צריך ביום?"</b><span>למי שמתאמן, בערך 1.6 עד 2 גרם לכל קילו משקל. הכי פשוט: מקור חלבון בכל ארוחה, ויוגורט חלבון כנשנוש.</span></li>
+      <li><b>"פירות זה לא סוכר?"</b><span>כן, אבל עם מים וסיבים שמשביעים. תפוח זה לא קליק. מי שאוכל פירות במקום חטיפים, מרוויח.</span></li>
+      <li><b>"אין לי זמן להתאמן."</b><span>מתחילים מצעדים. הליכה של רבע שעה אחרי הצהריים, טלפון בהליכה, מדרגות. אימון זה מצוין, אבל צעדים זה הבסיס.</span></li>
+      <li><b>"צום לסירוגין עובד?"</b><span>עובד למי שזה מתאים לו, כי הוא אוכל פחות. זה לא קסם. אם זה גורם לכם להתפוצץ בערב, זה לא בשבילכם.</span></li>
+      <li><b>"מה אתה אוכל במשרד?"</b><span>לענות בכנות, מה שאתה באמת אוכל ביום עמוס. זה הרגע שהם מתחברים אליך.</span></li>
+    </ul>
+  </section>
+
+  <section id="close">
+    <div class="head"><time>0:55–1:00</time><h2>סגירה והקוד</h2></div>
+    <p class="screen"><b>על המסך:</b> קודם ניקוד סופי (S), ואז הקוד.</p>
+    <div class="say">
+      <p>"שולחן מספר ___ ניצח! חטיפי חלבון בשבילכם, ועכשיו אתם יודעים בדיוק כמה חלבון יש בהם."</p>
+      <p>"תוציאו טלפונים ותסרקו את הקוד. יש שם רשימה של 25 נשנושים עד 150 קלוריות, שאפשר לקנות בכל סופר, וכל המספרים שראינו היום."</p>
+      <p>"ומי שרוצה ללכת צעד יותר רחוק: לעובדים כאן, חודש ראשון של ליווי אישי ב-500 ₪ במקום 800. זה גם מופיע שם. בלי לחץ, זה פתוח לשבוע."</p>
+      <p>"תודה רבה. אני נשאר עוד כמה דקות למי שרוצה לשאול משהו אישי."</p>
+    </div>
+    <ul class="do">
+      <li>להגיד את ההטבה פעם אחת ולהמשיך. לא לחזור עליה.</li>
+      <li>אם איש הקשר ביקש בלי שום מכירה: לדלג על המשפט של ההטבה. הקוד נשאר, ההטבה כתובה שם בכל מקרה.</li>
+      <li>במחיר השקה: לבקש מאיש הקשר באותו רגע המלצה של שני משפטים ואישור לצלם קטע קצר.</li>
+      <li>באותו ערב: הודעת תודה לאיש הקשר, ולכל מי שנכנס כליד, הודעה אישית עד למחרת.</li>
+    </ul>
+  </section>
+
+  <section id="modes">
+    <h2>מה משתנה <em>בכל מצב</em></h2>
+    <ul class="qa">
+      <li><b>זום (45 דקות)</b><span>במקום שולחנות, כל אחד כותב את הניחוש בצ׳אט ונקודה הולכת לאדם, לא לשולחן. להחזיק את המוצר קרוב למצלמה. 6 מוצרים ושתי השוואות צהריים מספיקים. בסוף לשים את הקישור לדף העובדים בצ׳אט, לא רק קוד.</span></li>
+      <li><b>יום בריאות (עמדה)</b><span>אין הרצאה. המשחק רץ בלולאה, כל מי שעובר מנחש מוצר אחד, וקרוב בטווח של 10% מקבל חטיף. המשפט הקבוע: "רוצה לנחש כמה קלוריות יש בזה?" כל אחד שעוצר, מראים לו את הקוד.</span></li>
+      <li><b>פתיחת אתגר 30 יום</b><span>אותה שעה, ולפני השאלות נכנס שקף "כל אחד בוחר יעד אחד". לומר: "זה לא דיאטה. יעד אחד, משימה אחת בשבוע בוואטסאפ, ובסוף החודש מכריזים מי עמד בזה." בסוף, הקוד מוביל להרשמה עם בחירת יעד. משם ממשיכים מערכת האתגר.</span></li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2>כשמשהו <em>משתבש</em></h2>
+    <ul class="qa">
+      <li><b>נשארו 30 דקות במקום שעה</b><span>5 מוצרים (יופלה תות, יופלה GO, קולה, קליק, במבה), השוואת קפיטריה אחת, ישר לקוד.</span></li>
+      <li><b>המסך לא עובד</b><span>המשחק עובד גם בלי מסך: מרימים מוצר, הם מנחשים, אתה מקריא את המספר מהטלפון. דפי התשובות בכל מקרה מודפסים.</span></li>
+      <li><b>חדר שקט ועייף</b><span>להעלות את התחרות: "שולחן 3 מוביל, מי עוצר אותם?" ולתת למנצח של כל סבב להגיד את המספר בקול.</span></li>
+      <li><b>מישהו שיודע הכול ומתווכח</b><span>"נכון, זה תלוי במוצר, וזה בדיוק מה שהתווית מראה." ולהמשיך. לא נכנסים לוויכוח מול כולם.</span></li>
+      <li><b>שואלים על משהו שלא בדקת</b><span>"אני לא רוצה לזרוק מספר בלי לבדוק. אפשר לכתוב לי, ואני שולח תשובה מחר." וזה גם עוד ליד.</span></li>
+    </ul>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+const TALK = {
+  'במבה': 'מפתיע אותם לטובה בחלבון, אבל זה 427 קלוריות בשקית. "שקית במבה זה כמו ארוחה קטנה, ואף אחד לא סופר אותה כארוחה."',
+  'ביסלי גריל': '"355 קלוריות, ויש בו בערך חצי מהחלבון של הבמבה. זה מה שאוכלים מול המסך בלי לשים לב."',
+  'קליק ביסקוויט': '"שמונה כפיות סוכר. תדמיינו שמונה כפיות לתוך הקפה." לעשות עם היד שמונה פעמים, זה נזכר.',
+  'קרמבו': '"122, פחות ממה שחשבתם, נכון? הבעיה זה שאף אחד לא אוכל אחד." לשאול: "מי פה אוכל רק אחד?"',
+  'טוויקס': '"246 קלוריות ושש כפיות סוכר, וכמעט בלי חלבון. זה ייתן לכם אנרגיה לחצי שעה, ואז תרצו עוד."',
+  'מילקי': '"189. מתוק, אבל לא אסון. מה שקובע זה אם זה במקום משהו, או בנוסף להכול."',
+  'יופלה תות': 'לא לחשוף עדיין את ה-GO. "נראה בריא, נכון? כמעט ארבע כפיות סוכר, ופחות מ-5 גרם חלבון. תזכרו את המספר הזה."',
+  'יופלה GO': '"עכשיו תשוו: אותו מדף, אפילו קצת יותר זול, 20 גרם חלבון במקום 5, ופחות קלוריות. זאת ההחלפה הכי קלה שתעשו השבוע."',
+  'חטיף חלבון GO': '"22 גרם חלבון בחטיף אחד. יקר יותר, אבל הוא באמת מחזיק עד הצהריים. זה הפרס של המנצחים בסוף."',
+  'קשיו, חופן': '"163 בחופן אחד, וזה בריא. אבל מי לוקח חופן אחד? שלושה חופנים זה כבר יותר משקית במבה."',
+  'קוקה קולה': '"9 כפיות סוכר, ואחרי הפחית אתם רעבים בדיוק כמו לפני. אם יש דבר אחד לקחת מהיום: לא לשתות סוכר. זירו: אפס."',
+  'חטיף פיטנס': '"78, הכי נמוך פה. לא מזיק, אבל גם לא משביע. נמוך בקלוריות זה לא אותו דבר כמו משביע."'
+};
+const DEF = [0, 1, 2, 3, 5, 6, 7, 10];
+document.getElementById('prods').innerHTML = PRODUCTS.map((p, k) => `<div class="card"><div class="top"><img src="${p.img}" alt="" loading="lazy"><div><h3>${p.name}${DEF.includes(k) ? '<span class="def">ברירת מחדל</span>' : ''}</h3><div class="nums">${p.kcal} קלוריות · ${p.protein} ג׳ חלבון · ${p.tsp} כפיות סוכר</div></div></div><p>${TALK[p.name] || p.punch}</p></div>`).join('');
+</script>
+</body>
+</html>
