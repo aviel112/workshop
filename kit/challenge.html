@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ערכת אתגר 30 יום · לחברות</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body{padding:40px 0 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top a{color:var(--mut);text-decoration:none;font-size:15px}
+.set{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:14px;margin-top:22px}
+.tabs{display:flex;gap:6px;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:12px 16px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--fg);border-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold)}
+.pane{padding-top:26px}
+.msg{background:var(--soft);border-radius:20px;padding:20px 22px;margin-bottom:14px}
+.msg header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.msg h3 small{color:var(--gold);font-weight:700;font-size:14px;margin-right:8px}
+.msg pre{white-space:pre-wrap;font:inherit;color:var(--mut2);margin-top:12px;font-size:16px;line-height:1.6}
+.add{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+textarea{min-height:110px}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px}
+.tbl th{color:var(--mut);font-weight:500;font-size:13px;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.c,.tbl th.c{text-align:center;width:64px}
+.tbl td.c input{margin:0 auto}
+.tbl .x{all:unset;cursor:pointer;color:var(--mut);padding:4px 8px;border-radius:8px}
+.tbl .x:hover{color:var(--bad)}
+.sum{display:flex;gap:34px;flex-wrap:wrap;margin-top:8px}
+.sum b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sum span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#stageV{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-items:center;padding:6vh 6vw;text-align:center;overflow:auto}
+#stageV[hidden]{display:none}
+#stageV h1{font-size:clamp(40px,7vw,110px)}
+#stageV .names{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;margin-top:6vh;font-size:clamp(24px,3vw,46px);font-weight:700}
+#stageV .names span{opacity:0;animation:up .6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#stageV .close{position:fixed;top:20px;left:20px}
+@media (max-width:700px){.set{grid-template-columns:1fr}.tbl .hide{display:none}}
+@media print{body *{visibility:hidden}#certs,#certs *{visibility:visible}#certs{position:absolute;inset:0}}
+#certs{display:none}
+@media print{#certs{display:block}.cert{height:100vh;page-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#111;background:#fff;border:6px double #a8823a;padding:40px}.cert h2{font-size:54px}.cert p{font-size:22px;margin-top:16px}.cert b{font-size:40px;display:block;margin-top:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><p style="color:var(--gold);font-weight:700">ערכה פנימית · לא לשתף</p><h1>אתגר <em>30 יום</em></h1></div><a href="./">← לכל הערכה</a></div>
+  <div class="set">
+    <div class="f"><label for="co">שם החברה</label><input id="co" placeholder="למשל: וויקס"></div>
+    <div class="f"><label for="start">יום הפתיחה</label><input id="start" type="date"></div>
+    <div class="f"><label for="hr">מי מהצד שלהם (שם)</label><input id="hr" placeholder="למשל: מיכל ממשאבי אנוש"></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="p1" id="t1">הודעות</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="t2">משתתפים וניקוד</button>
+  </div>
+
+  <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1"><div id="msgs"></div></div>
+
+  <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="sum" id="sum"></div>
+    <p class="lbl" style="margin-top:22px">להוסיף משתתפים <small class="mut">(שורה לכל אחד: שם, ואחרי מקף היעד. אפשר להעתיק מהלידים בלוח)</small></p>
+    <div class="add"><textarea id="bulk" placeholder="דנה כהן - 7,000 צעדים ביום&#10;יוסי לוי - חלבון בכל ארוחה"></textarea><button class="gold" id="addB" style="align-self:end">להוסיף</button></div>
+    <table class="tbl"><thead><tr><th>שם</th><th class="hide">יעד</th><th class="c">ש׳ 1</th><th class="c">ש׳ 2</th><th class="c">ש׳ 3</th><th class="c">ש׳ 4</th><th class="c">סה״כ</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row">
+      <button class="gold" id="showW">להציג מנצחים במסך</button>
+      <button class="btn" id="cert">להדפיס תעודות</button>
+      <button class="btn" id="exp">להעתיק גיבוי</button>
+      <button class="btn" id="imp">לשחזר מגיבוי</button>
+    </div>
+  </div>
+</div>
+
+<div id="stageV" role="dialog" aria-modal="true" aria-label="מנצחי האתגר" hidden></div>
+<div id="certs" aria-hidden="true"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LS = 'kzb-challenge';
+let S = Object.assign({ co: '', start: '', hr: '', people: [] }, JSON.parse(localStorage.getItem(LS) || '{}'));
+const save = () => localStorage.setItem(LS, JSON.stringify(S));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BASE = new URL('../', location.href).href;
+const joinUrl = () => BASE + 'team.html?mode=challenge' + (S.co ? '&c=' + encodeURIComponent(S.co) : '');
+const day = n => { if (!S.start) return ''; const d = new Date(S.start + 'T12:00'); d.setDate(d.getDate() + n); return d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }); };
+
+const WEEKS = [
+  ['שבוע המטבחון', 'כל יום מחליפים נשנוש אחד מהמטבחון במשהו מהרשימה של 25 הנשנושים. רק אחד ביום.'],
+  ['שבוע הצהריים', 'בכל ארוחת צהריים בעבודה יש מקור חלבון: עוף, הודו, דג, ביצים, קטניות או יוגורט חלבון. חמישה ימי עבודה, חמש צלחות.'],
+  ['שבוע הצעדים', 'פגישה אחת ביום הופכת לפגישת הליכה, או 10 דקות הליכה אחרי הצהריים. עוד 1,000 צעדים על מה שאתם עושים היום.'],
+  ['שבוע ההרגל', 'בוחרים את מה שהכי עבד לכם בשלושת השבועות, ועושים רק אותו כל יום. זה מה שנשאר אחרי האתגר.']
+];
+
+function msgs() {
+  const co = S.co || '[שם החברה]', hr = S.hr || '[שם]';
+  const L = [
+    ['לפני', 'הזמנה לעובדים (שולחים ל' + esc(hr) + ' להעביר)', `היי לכולם,\nב${day(0) || '[תאריך]'} מתחיל אצלנו אתגר 30 יום עם אביאל עמירה, מאמן כושר ויועץ תזונה.\nמתחילים בסדנה של שעה, "כמה זה באמת?": מנחשים כמה קלוריות, חלבון וכסף יש באוכל מהמטבחון שלנו.\nאחרי זה כל אחד בוחר יעד אחד, יש משימה קטנה כל שבוע בוואטסאפ, ובסוף החודש סדנת סיום עם פרסים.\nלא צריך להיות בכושר, לא צריך דיאטה. רק להגיע.`],
+    ['יום 1', 'אחרי סדנת הפתיחה, בקבוצה', `תודה שהייתם! מכאן מתחיל האתגר.\nמי שעוד לא בחר יעד, נרשמים כאן (דקה אחת):\n${joinUrl()}\nכל ראשון תגיע פה משימה של השבוע, וכל חמישי שואלים מי עמד ביעד. מי שעומד בכל ארבעת השבועות נכנס להגרלה בסדנת הסיום.`],
+    ...WEEKS.map((w, k) => [`ראשון, שבוע ${k + 1}`, `משימת השבוע${S.start ? ' · ' + day(1 + k * 7) : ''}`, `שבוע ${k + 1}: ${w[0]}\n${w[1]}\nוהיעד האישי שבחרתם ממשיך כרגיל. שאלות? כתבו פה, אני עונה.`]),
+    ['כל חמישי', 'בדיקה שבועית', `חמישי! מי עמד השבוע ביעד שלו?\nכתבו "עמדתי" בתגובה להודעה הזאת, ואני מסמן לכם וי. מי שלא, זה בסדר, שבוע הבא מתחילים מחדש.`],
+    ['יום 25', 'תזכורת לסדנת הסיום', `עוד חמישה ימים לסוף האתגר.\nב${day(29) || '[תאריך]'} סדנת הסיום: מכריזים מי עמד ביעד בכל ארבעת השבועות, ויש פרסים.\nזה השבוע לסגור חזק.`],
+    ['יום 30', 'אחרי סדנת הסיום, בקבוצה', `עשיתם את זה. 30 יום, ${S.people.filter(p => p.w.every(Boolean)).length || '[מספר]'} אנשים שעמדו ביעד בכל ארבעת השבועות.\nמי שרוצה להמשיך עם ליווי אישי, לעובדי ${co} החודש הראשון ב-500 ₪ במקום 800. כתבו לי בפרטי.\nתודה שהייתם חלק מזה.`],
+    ['אחרי', 'בקשת המלצה מ' + esc(hr), `היי ${hr}, תודה על החודש! אם האתגר היה טוב בעיניך, אשמח לשתיים-שלוש שורות על איך זה היה מהצד שלכם. זה עוזר לי מאוד מול חברות אחרות.`]
+  ];
+  $('#msgs').innerHTML = L.map(([when, t, body], k) => `<article class="msg"><header><h3>${t}<small>${when}</small></h3><button class="btn" data-k="${k}">להעתיק</button></header><pre>${esc(body)}</pre></article>`).join('');
+  $('#msgs').querySelectorAll('button').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(L[b.dataset.k][2]).catch(() => {}); b.textContent = 'הועתק'; setTimeout(() => b.textContent = 'להעתיק', 1400); });
+}
+
+function table() {
+  $('#rows').innerHTML = S.people.map((p, k) => `<tr><td>${esc(p.n)}</td><td class="hide mut">${esc(p.g || '')}</td>${[0,1,2,3].map(w => `<td class="c"><input type="checkbox" aria-label="${esc(p.n)} שבוע ${w + 1}" data-k="${k}" data-w="${w}" ${p.w[w] ? 'checked' : ''}></td>`).join('')}<td class="c"><b>${p.w.filter(Boolean).length}/4</b></td><td><button class="x" data-del="${k}" aria-label="למחוק את ${esc(p.n)}">✕</button></td></tr>`).join('') || `<tr><td colspan="8" class="mut" style="padding:18px 6px">עוד אין משתתפים.</td></tr>`;
+  $('#rows').querySelectorAll('input').forEach(c => c.onchange = () => { S.people[c.dataset.k].w[c.dataset.w] = c.checked; save(); table(); msgs(); });
+  $('#rows').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('למחוק את ' + S.people[b.dataset.del].n + '?')) { S.people.splice(b.dataset.del, 1); save(); table(); } });
+  const n = S.people.length, full = S.people.filter(p => p.w.every(Boolean)).length;
+  const wk = [0,1,2,3].map(w => S.people.filter(p => p.w[w]).length);
+  $('#sum').innerHTML = `<div><b>${n}</b><span>משתתפים</span></div><div><b>${full}</b><span>עמדו ב-4 מתוך 4</span></div><div><b>${n ? Math.round(wk.reduce((a, b) => a + b, 0) / (n * 4) * 100) : 0}%</b><span>עמידה ביעד, כל השבועות</span></div>`;
+}
+
+$('#addB').onclick = () => {
+  $('#bulk').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => { const [n, ...g] = l.split(/\s+[-–]\s+/); S.people.push({ n: n.trim(), g: g.join(' - ').trim(), w: [false, false, false, false] }); });
+  $('#bulk').value = ''; save(); table();
+};
+$('#showW').onclick = () => {
+  const w = S.people.filter(p => p.w.every(Boolean));
+  const v = $('#stageV');
+  v.innerHTML = `<button class="btn close" id="cl">סגירה</button><div><p style="color:var(--gold);font-weight:700;font-size:clamp(18px,2vw,26px)">${esc(S.co || '')} · אתגר 30 יום</p><h1>עמדו ביעד <em>4 מתוך 4</em></h1><div class="names">${w.map((p, k) => `<span style="animation-delay:${.4 + k * .25}s">${esc(p.n)}</span>`).join('') || '<span>עוד אין מנצחים</span>'}</div></div>`;
+  v.hidden = false; $('#cl').focus();
+  $('#cl').onclick = () => v.hidden = true;
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#stageV').hidden = true; });
+$('#cert').onclick = () => {
+  const w = S.people.filter(p => p.w.every(Boolean));
+  if (!w.length) { alert('אין עדיין מי שסימן 4 מתוך 4.'); return; }
+  $('#certs').innerHTML = w.map(p => `<div class="cert"><p>אתגר 30 יום · ${esc(S.co || '')}</p><h2>תעודת הצטיינות</h2><b>${esc(p.n)}</b><p>עמד/ה ביעד "${esc(p.g || 'היעד האישי')}" בכל ארבעת השבועות</p><p style="margin-top:50px;font-size:18px">אביאל עמירה · מאמן כושר ויועץ תזונה</p></div>`).join('');
+  print();
+};
+$('#exp').onclick = async () => { await navigator.clipboard.writeText(JSON.stringify(S)).catch(() => {}); $('#exp').textContent = 'הועתק, להדביק בפתקים'; setTimeout(() => $('#exp').textContent = 'להעתיק גיבוי', 1800); };
+$('#imp').onclick = () => { const t = prompt('להדביק כאן את הגיבוי'); if (!t) return; try { S = JSON.parse(t); save(); init(); } catch (_) { alert('הגיבוי לא תקין'); } };
+
+document.querySelectorAll('[role=tab]').forEach(t => t.onclick = () => {
+  document.querySelectorAll('[role=tab]').forEach(x => { x.setAttribute('aria-selected', x === t); $('#' + x.getAttribute('aria-controls')).hidden = x !== t; });
+});
+['co', 'start', 'hr'].forEach(k => $('#' + k).addEventListener('input', e => { S[k] = e.target.value.trim(); save(); msgs(); }));
+function init() { $('#co').value = S.co; $('#start').value = S.start; $('#hr').value = S.hr; msgs(); table(); }
+init();
+</script>
+</body>
+</html>

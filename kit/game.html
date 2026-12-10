@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>כמה זה באמת? · משחק הניחושים</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+html,body{height:100%;overflow:hidden}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:4vh 6vw 12vh}
+.slide{width:100%;max-width:1400px;display:none}
+.slide.on{display:block;animation:in .45s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.big{font-size:clamp(48px,9vw,140px);line-height:.95;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+.big em{font-style:normal;color:var(--gold)}
+.kick{color:var(--gold);font-weight:700;font-size:clamp(16px,1.8vw,24px);margin-bottom:2vh}
+.say{color:var(--mut2);font-size:clamp(20px,2.4vw,34px);margin-top:3vh;max-width:30ch}
+.rules{list-style:none;display:grid;gap:2.4vh;margin-top:5vh;counter-reset:r}
+.rules li{font-size:clamp(22px,2.6vw,38px);display:flex;gap:20px;align-items:baseline;counter-increment:r}
+.rules li:before{content:counter(r);color:var(--gold);font-weight:800;min-width:1.2em}
+/* product */
+.prod{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+.pic{background:radial-gradient(closest-side,#1d1d20,#000);border-radius:32px;aspect-ratio:1;display:grid;place-items:center;padding:8%}
+.pic img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.pname{font-size:clamp(40px,6vw,96px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.unit{color:var(--mut);font-size:clamp(18px,2vw,28px);margin-top:1.2vh}
+.ask{margin-top:5vh;font-size:clamp(26px,3.4vw,52px);font-weight:700}
+.ask small{display:block;color:var(--mut);font-size:.5em;font-weight:500;margin-top:1vh}
+.timer{margin-top:4vh;height:8px;background:var(--soft2);border-radius:99px;overflow:hidden;max-width:520px}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:right;transform:scaleX(1)}
+.timer.run i{transition:transform linear;transform:scaleX(0)}
+.kcal{font-size:clamp(80px,13vw,210px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--gold)}
+.kcal small{font-size:.22em;color:var(--fg);letter-spacing:0;font-weight:700;margin-right:.3em}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0 4vw;margin-top:4vh}
+.stats div{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.stats.on div{opacity:1;transform:none}
+.stats.on div:nth-child(2){transition-delay:.12s}.stats.on div:nth-child(3){transition-delay:.24s}.stats.on div:nth-child(4){transition-delay:.36s}
+.stats b{display:block;font-size:clamp(30px,3.6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stats span{color:var(--mut);font-size:clamp(14px,1.3vw,19px)}
+.punch{margin-top:4vh;font-size:clamp(20px,2.3vw,34px);color:var(--mut2);max-width:32ch;opacity:0;transition:opacity .6s .6s}
+.punch.on{opacity:1}
+.src{position:fixed;bottom:2.2vh;right:6vw;color:#4a4a4f;font-size:13px}
+/* lunch */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:5vh}
+.side{background:var(--soft);border-radius:28px;padding:3.6vh 2.6vw;opacity:.25;transition:opacity .5s}
+.side.on{opacity:1}
+.side h3{font-size:clamp(22px,2.4vw,36px)}
+.side ul{list-style:none;margin-top:2vh;display:grid;gap:1vh}
+.side li{display:flex;justify-content:space-between;gap:12px;font-size:clamp(17px,1.7vw,26px);color:var(--mut2)}
+.side .tot{margin-top:2.4vh;padding-top:2vh;border-top:1px solid var(--line);display:flex;gap:3vw}
+.side .tot b{font-size:clamp(40px,4.6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.side .tot span{display:block;color:var(--mut);font-size:clamp(14px,1.3vw,19px)}
+.side.win .tot b{color:var(--gold)}
+/* score */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2vw;margin-top:5vh}
+.team{all:unset;cursor:pointer;background:var(--soft);border-radius:24px;padding:3vh 2vw;text-align:center;transition:background .2s,transform .2s}
+.team:hover{background:var(--soft2)}
+.team:focus-visible{outline:2px solid var(--gold)}
+.team b{display:block;font-size:clamp(50px,6vw,96px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.team span{color:var(--mut);font-size:clamp(16px,1.5vw,22px)}
+.team.lead b{color:var(--gold)}
+.team.pop{transform:scale(1.04)}
+.hint{color:var(--mut);margin-top:3vh;font-size:clamp(15px,1.4vw,20px)}
+/* end */
+.endg{display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center}
+.qr{background:#fff;border-radius:24px;padding:22px;width:min(34vh,340px)}
+.qr svg{width:100%;height:auto;display:block}
+/* controls */
+.ctl{position:fixed;bottom:2vh;left:3vw;display:flex;gap:8px;align-items:center;opacity:.35;transition:opacity .2s;z-index:3}
+.ctl:hover,.ctl:focus-within{opacity:1}
+.ctl .n{color:var(--mut);font-size:14px;min-width:56px;text-align:center}
+.prog{position:fixed;top:0;right:0;height:3px;background:var(--gold);transition:width .4s;z-index:3}
+/* setup */
+#setup{position:fixed;inset:0;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:9;overflow:auto;padding:5vh 20px}
+#setup[hidden]{display:none}
+#setup .card{max-width:760px;margin:0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin-top:10px}
+.plist label{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer}
+.plist small{color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+@media (max-width:760px){.prod,.endg{grid-template-columns:1fr}.pic{max-width:40vh;margin:0 auto}.stats{grid-template-columns:repeat(2,auto);gap:2vh 8vw}.vs{grid-template-columns:1fr}.grid2,.plist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="stage" id="stage" aria-live="polite"></main>
+<p class="src" id="src"></p>
+<div class="ctl" role="toolbar" aria-label="שליטה במצגת">
+  <button class="btn" id="prev" aria-label="אחורה">→</button>
+  <span class="n" id="num"></span>
+  <button class="btn" id="next" aria-label="קדימה">←</button>
+  <button class="btn" id="scoreBtn">ניקוד <small class="mut">S</small></button>
+  <button class="btn" id="setBtn">הגדרות</button>
+  <button class="btn" id="fsBtn">מסך מלא</button>
+</div>
+
+<div id="setup" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="card">
+    <h2 id="setTitle">לפני שמתחילים</h2>
+    <p class="mut" style="margin-top:6px">ההגדרות נשמרות במכשיר הזה. רווח או חץ שמאלה מתקדמים, S פותח ניקוד, F מסך מלא.</p>
+    <div class="grid2">
+      <div class="f"><label for="sCo">שם החברה</label><input id="sCo" placeholder="למשל: וויקס"></div>
+      <div class="f"><label for="sMode">סוג</label>
+        <select id="sMode"><option value="office">סדנה במשרד</option><option value="zoom">זום</option><option value="station">תחנה ביום בריאות</option><option value="challenge">פתיחת אתגר 30 יום</option></select></div>
+      <div class="f"><label for="sTeams">כמה שולחנות (קבוצות)</label><input id="sTeams" type="number" min="2" max="12" value="6" inputmode="numeric"></div>
+      <div class="f"><label for="sTime">זמן לניחוש (שניות, 0 = בלי)</label><input id="sTime" type="number" min="0" max="120" value="20" inputmode="numeric"></div>
+    </div>
+    <p class="lbl" style="margin-top:22px">מוצרים במשחק <small class="mut">(בזמן הסדנה: 8 מוצרים זה 20 דקות)</small></p>
+    <div class="plist" id="plist"></div>
+    <div class="row">
+      <button class="gold" id="go">להתחיל</button>
+      <button class="btn" id="resetScore">לאפס ניקוד</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const LS = 'kzb-game';
+const DEF = { co: '', mode: 'office', teams: 6, time: 20, pick: [0,1,2,3,5,6,7,10], score: [] };
+let S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS) || '{}'));
+const qs = new URLSearchParams(location.search);
+if (qs.get('c')) S.co = qs.get('c');
+if (qs.get('mode')) S.mode = qs.get('mode');
+const save = () => localStorage.setItem(LS, JSON.stringify(S));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nf = n => n.toLocaleString('he-IL');
+const TEAM_URL = () => new URL('../team.html' + (S.co ? '?c=' + encodeURIComponent(S.co) : ''), location.href).href;
+
+let slides = [], i = 0, step = 0, timerT;
+
+function build() {
+  const st = S.mode === 'station';
+  const prods = st ? shuffle(PRODUCTS.map((_, k) => k)) : S.pick;
+  slides = [];
+  if (!st) {
+    slides.push({ t: 'title' });
+    slides.push({ t: 'rules' });
+  } else slides.push({ t: 'stationTitle' });
+  prods.forEach((k, n) => slides.push({ t: 'prod', p: PRODUCTS[k], n: n + 1, of: prods.length }));
+  if (!st) {
+    slides.push({ t: 'score' });
+    slides.push({ t: 'section', kick: '0:20', h: 'צהריים <em>בעבודה</em>', say: 'אותו רעב, אותה קפיטריה. החלפה אחת עושה את ההבדל.' });
+    LUNCH.forEach(l => slides.push({ t: 'lunch', l }));
+    if (S.mode === 'challenge') slides.push({ t: 'goal' });
+    slides.push({ t: 'section', kick: '0:45', h: 'שאלות <em>פתוחות</em>', say: 'כל מה שרציתם לשאול מאמן. אין שאלה מטופשת.' });
+  }
+  slides.push({ t: 'end' });
+}
+function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function render() {
+  clearTimeout(timerT);
+  const s = slides[i]; step = 0;
+  $('#prog').style.width = ((i + 1) / slides.length * 100) + '%';
+  $('#num').textContent = `${i + 1} / ${slides.length}`;
+  $('#src').textContent = s.t === 'prod' ? `תווית ומחיר: רמי לוי, דצמבר 2026 · ${s.p.full}` : s.t === 'lunch' ? 'ערכים לפי מאגר המאכלים של אביאל' : '';
+  $('#stage').innerHTML = `<section class="slide on">${html(s)}</section>`;
+  if (s.t === 'prod') startTimer();
+  if (s.t === 'end') drawQR();
+  if (s.t === 'score') bindTeams();
+}
+
+function html(s) {
+  const co = S.co ? esc(S.co) : '';
+  switch (s.t) {
+    case 'title': return `<p class="kick">${co ? 'סדנה ל' + co : 'סדנה לעובדים'} · אביאל עמירה</p><h1 class="big">כמה זה <em>באמת?</em></h1><p class="say">מנחשים, הופכים את התווית, ומגלים.</p>`;
+    case 'stationTitle': return `<p class="kick">יום בריאות${co ? ' · ' + co : ''}</p><h1 class="big">כמה זה <em>באמת?</em></h1><p class="say">מנחשים כמה קלוריות יש במוצר. מי שקרוב בטווח של 10% מקבל פרס.</p>`;
+    case 'rules': return `<p class="kick">איך משחקים</p><h2 class="big" style="font-size:clamp(40px,6vw,96px)">כל שולחן <em>קבוצה</em></h2><ol class="rules">
+      <li>רואים מוצר מהמטבחון וכותבים כמה קלוריות יש בו.</li>
+      <li>הכי קרוב מקבל נקודה. ${S.mode === 'zoom' ? 'כותבים את הניחוש בצ׳אט.' : 'מרימים את הדף כשנגמר הזמן.'}</li>
+      <li>בסוף: הקבוצה המנצחת, ומה כל אחד לוקח הביתה.</li></ol>`;
+    case 'prod': return `<div class="prod"><div class="pic"><img src="${s.p.img}" alt="${esc(s.p.name)}"></div><div id="pv">${askHtml(s)}</div></div>`;
+    case 'score': return scoreHtml();
+    case 'section': return `<p class="kick">${s.kick}</p><h2 class="big">${s.h}</h2><p class="say">${s.say}</p>`;
+    case 'lunch': return `<p class="kick">צהריים בעבודה</p><h2 class="big" style="font-size:clamp(38px,5vw,80px)">${esc(s.l.title)}</h2><div class="vs">${side(s.l.a, 'a')}${side(s.l.b, 'b')}</div>`;
+    case 'goal': return `<p class="kick">אתגר 30 יום</p><h2 class="big" style="font-size:clamp(40px,6vw,96px)">כל אחד בוחר <em>יעד אחד</em></h2><ol class="rules">
+      <li>7,000 צעדים ביום</li><li>חלבון בכל ארוחה</li><li>2 ליטר מים ביום</li><li>בלי מתוק אחרי 20:00</li></ol><p class="say">סורקים את הקוד בסוף, בוחרים יעד, ומתחילים מחר.</p>`;
+    case 'end': return `<div class="endg"><div><p class="kick">${S.mode === 'challenge' ? 'נרשמים לאתגר' : 'מה לוקחים הביתה'}</p><h2 class="big" style="font-size:clamp(40px,6vw,96px)">${S.mode === 'challenge' ? 'סורקים <em>ובוחרים יעד</em>' : 'סורקים <em>ומקבלים</em>'}</h2>
+      <p class="say">${S.mode === 'challenge' ? 'יעד אחד, משימה בשבוע בוואטסאפ, ובסוף החודש מכריזים מי עמד בזה.' : 'רשימת 25 נשנושים עד 150 קלוריות, וחודש ליווי ראשון במחיר מיוחד לעובדים.'}</p></div><div class="qr" id="qr" aria-label="קוד QR לדף העובדים"></div></div>`;
+  }
+}
+function askHtml(s) {
+  return `<p class="kick">מוצר ${s.n}${S.mode === 'station' ? '' : ' מתוך ' + s.of}</p><p class="pname">${esc(s.p.name)}</p><p class="unit">${esc(s.p.unit)}</p>
+    <p class="ask">כמה קלוריות?<small>${S.mode === 'zoom' ? 'כתבו מספר בצ׳אט' : 'כתבו מספר על הדף'}</small></p>${S.time > 0 ? '<div class="timer" id="timer"><i></i></div>' : ''}`;
+}
+function revealHtml(p) {
+  return `<p class="kick">${esc(p.name)} · ${esc(p.unit)}</p><p class="kcal"><span id="cnt">0</span><small>קלוריות</small></p>
+    <div class="stats" id="stats"><div><b>${p.protein} ג׳</b><span>חלבון</span></div><div><b>${p.tsp}</b><span>כפיות סוכר</span></div><div><b>${p.price.toFixed(2)} ₪</b><span>ברמי לוי</span></div><div><b>${p.walk} דק׳</b><span>הליכה כדי לשרוף*</span></div></div>
+    <p class="punch" id="punch">${esc(p.punch)}</p>`;
+}
+function side(x, k) {
+  return `<div class="side" data-k="${k}"><h3>${esc(x.t)}</h3><ul>${x.items.map(it => `<li><span>${esc(it.n)}</span><span>${it.kcal}</span></li>`).join('')}</ul>
+    <div class="tot"><div><b>${nf(x.kcal)}</b><span>קלוריות</span></div><div><b>${x.p} ג׳</b><span>חלבון</span></div></div></div>`;
+}
+function scoreHtml() {
+  ensureScore();
+  const max = Math.max(...S.score);
+  return `<p class="kick">ניקוד</p><h2 class="big" style="font-size:clamp(40px,6vw,96px)">מי <em>מוביל?</em></h2>
+    <div class="teams">${S.score.map((v, k) => `<button class="team${v === max && v > 0 ? ' lead' : ''}" data-t="${k}" aria-label="שולחן ${k + 1}, ${v} נקודות. לחיצה מוסיפה נקודה"><b>${v}</b><span>שולחן ${k + 1}</span></button>`).join('')}</div>
+    <p class="hint">לחיצה על שולחן מוסיפה נקודה · Shift ולחיצה מורידה</p>`;
+}
+function ensureScore() { const n = Math.max(2, Math.min(12, +S.teams || 6)); while (S.score.length < n) S.score.push(0); S.score.length = n; }
+function bindTeams() {
+  document.querySelectorAll('.team').forEach(b => b.addEventListener('click', e => {
+    const k = +b.dataset.t; S.score[k] = Math.max(0, S.score[k] + (e.shiftKey ? -1 : 1)); save();
+    const at = slides[i].t; if (at === 'score') { $('#stage').innerHTML = `<section class="slide on" style="animation:none">${scoreHtml()}</section>`; bindTeams(); }
+    else overlayScore(true);
+    const nb = document.querySelector(`.team[data-t="${k}"]`); if (nb) { nb.classList.add('pop'); setTimeout(() => nb.classList.remove('pop'), 200); }
+  }));
+}
+let ov = null;
+function overlayScore(keep) {
+  if (ov && !keep) { ov.remove(); ov = null; return; }
+  if (!ov) { ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:5;display:grid;place-items:center;padding:4vh 6vw'; document.body.appendChild(ov); }
+  ov.innerHTML = `<section class="slide on" style="display:block;animation:none">${scoreHtml()}<p class="hint">S לחזרה למשחק</p></section>`;
+  bindTeams();
+}
+function startTimer() {
+  const t = $('#timer'); if (!t) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { t.querySelector('i').style.transitionDuration = S.time + 's'; t.classList.add('run'); }));
+}
+function countUp(el, to) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = nf(to); return; }
+  const t0 = performance.now(), d = 1100;
+  const f = now => { const x = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - x, 4); el.textContent = nf(Math.round(to * e)); if (x < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function drawQR() {
+  const box = $('#qr'); if (!box) return;
+  const url = TEAM_URL();
+  if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(url); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); }
+  else box.innerHTML = `<p style="color:#111;font-weight:700;word-break:break-all">${esc(url)}</p>`;
+}
+
+function next() {
+  const s = slides[i];
+  if (s.t === 'prod' && step === 0) {
+    step = 1; clearTimeout(timerT);
+    $('#pv').innerHTML = revealHtml(s.p);
+    countUp($('#cnt'), s.p.kcal);
+    setTimeout(() => { $('#stats') && $('#stats').classList.add('on'); $('#punch') && $('#punch').classList.add('on'); }, 700);
+    $('#src').textContent += ' · *לאדם במשקל 70 ק״ג, הליכה רגילה';
+    return;
+  }
+  if (s.t === 'lunch' && step < 2) {
+    step++;
+    const sd = document.querySelectorAll('.side');
+    sd[step - 1].classList.add('on');
+    if (step === 2) { const [a, b] = [s.l.a, s.l.b]; (b.kcal < a.kcal ? sd[1] : sd[0]).classList.add('win'); }
+    return;
+  }
+  if (i < slides.length - 1) { i++; render(); }
+  else if (S.mode === 'station') { build(); i = 1; render(); }
+}
+function prev() { if (i > 0) { i--; render(); } }
+
+$('#next').onclick = next; $('#prev').onclick = prev;
+$('#stage').addEventListener('click', e => { if (!e.target.closest('button,a')) next(); });
+$('#scoreBtn').onclick = () => overlayScore();
+$('#fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$('#setBtn').onclick = openSetup;
+addEventListener('keydown', e => {
+  if (!$('#setup').hidden) { if (e.key === 'Escape') $('#setup').hidden = true; return; }
+  if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key.toLowerCase() === 's' || e.key === 'ד') overlayScore();
+  else if (e.key.toLowerCase() === 'f' || e.key === 'כ') $('#fsBtn').click();
+  else if (e.key === 'Escape' && ov) overlayScore();
+});
+
+function openSetup() {
+  $('#sCo').value = S.co; $('#sMode').value = S.mode; $('#sTeams').value = S.teams; $('#sTime').value = S.time;
+  $('#plist').innerHTML = PRODUCTS.map((p, k) => `<label><input type="checkbox" value="${k}" ${S.pick.includes(k) ? 'checked' : ''}>${esc(p.name)} <small>${p.kcal} קל׳</small></label>`).join('');
+  $('#setup').hidden = false; $('#sCo').focus();
+}
+$('#go').onclick = () => {
+  S.co = $('#sCo').value.trim(); S.mode = $('#sMode').value; S.teams = +$('#sTeams').value || 6; S.time = Math.max(0, +$('#sTime').value || 0);
+  const pk = [...document.querySelectorAll('#plist input:checked')].map(x => +x.value);
+  S.pick = pk.length ? pk : DEF.pick; ensureScore(); save();
+  $('#setup').hidden = true; build(); i = 0; render();
+};
+$('#resetScore').onclick = () => { S.score = []; ensureScore(); save(); $('#resetScore').textContent = 'אופס'; setTimeout(() => $('#resetScore').textContent = 'לאפס ניקוד', 1200); };
+
+build(); render(); openSetup();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ערכת הסדנה · כמה זה באמת?</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body{padding:44px 0 90px}
+.eyebrow{color:var(--gold);font-weight:700;font-size:15px}
+.lead{color:var(--mut2);margin-top:10px;max-width:52ch}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.tools a{display:block;text-decoration:none;background:var(--soft);border-radius:22px;padding:22px 24px;transition:background .2s}
+.tools a:hover{background:var(--soft2)}
+.tools b{font-size:19px}
+.tools small{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.tools em{font-style:normal;color:var(--gold);font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+section{padding-top:56px}
+.list{list-style:none;margin-top:16px}
+.list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.list label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;flex:1}
+.list input{margin-top:3px}
+.list small{display:block;color:var(--mut);font-size:14.5px}
+.list li:has(input:checked) b{color:var(--mut);text-decoration:line-through}
+.shop{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
+.shop th{color:var(--mut);font-weight:500;font-size:13px;text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
+.shop td{padding:10px 0;border-bottom:1px solid var(--line)}
+.shop td:last-child,.shop th:last-child{text-align:left}
+.shop tfoot td{font-weight:800;border:0;padding-top:14px}
+.run{list-style:none;margin-top:16px}
+.run li{display:grid;grid-template-columns:110px 1fr;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.run time{color:var(--gold);font-weight:700;grid-row:span 2}
+.run span{color:var(--mut)}
+@media (max-width:640px){.tools{grid-template-columns:1fr}.run li{grid-template-columns:84px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">ערכה פנימית · לא לשתף עם לקוחות</p>
+  <h1>ערכת <em>הסדנה</em></h1>
+  <p class="lead">כל מה שהדף לחברות מבטיח, מוכן להפעלה: המשחק, הדפים לשולחנות, הדף לעובדים, האתגר והצעת המחיר.</p>
+
+  <div class="tools">
+    <a href="quote.html"><em>לפני שסוגרים</em><b>הצעת מחיר</b><small>ממלאים חברה ומוצר, שומרים PDF ושולחים. המחירים המאושרים כבר בפנים.</small></a>
+    <a href="game.html"><em>בסדנה</em><b>משחק הניחושים</b><small>מצגת על המסך: 12 מוצרים, ניקוד לשולחנות, צהריים בעבודה, קוד QR בסוף. מצב משרד, זום, יום בריאות ואתגר.</small></a>
+    <a href="sheet.html"><em>להדפיס</em><b>דף תשובות לשולחן</b><small>דף ממוספר לכל שולחן, לכתוב את הניחושים.</small></a>
+    <a href="../team.html" id="teamLink"><em>לעובדים</em><b>מה לוקחים הביתה</b><small>הדף שהעובדים סורקים בסוף: רשימת 25 הנשנושים, כל המספרים, הטבת 500 ₪. כל מי שנכנס נרשם כליד בלוח.</small></a>
+    <a href="challenge.html"><em>אתגר 30 יום</em><b>ערכת האתגר</b><small>כל ההודעות לפי תאריכים, טבלת משתתפים עם וי שבועי, מסך מנצחים ותעודות.</small></a>
+    <a href="../team.html?mode=challenge"><em>לעובדים באתגר</em><b>הרשמה ובחירת יעד</b><small>מקבלים את הקישור בסוף סדנת הפתיחה. כל נרשם נכנס ללוח עם היעד שבחר.</small></a>
+  </div>
+
+  <section>
+    <h2>רשימת קניות למשחק</h2>
+    <p class="mut" style="margin-top:6px">אחד מכל מוצר מספיק: מרימים אותו מול הקבוצות. מחירי רמי לוי, דצמבר 2026.</p>
+    <table class="shop"><thead><tr><th>מוצר</th><th>מה בדיוק</th><th>ליחידה</th></tr></thead><tbody id="shop"></tbody><tfoot><tr><td colspan="2">סה״כ, כולל 6 חטיפי חלבון לקבוצה המנצחת</td><td id="tot"></td></tr></tfoot></table>
+  </section>
+
+  <section>
+    <h2>יום לפני</h2>
+    <ul class="list" id="pre">
+      <li><label><input type="checkbox"><div><b>לאשר עם איש הקשר</b><small>שעה, חדר, מסך עם HDMI, כמה שולחנות. לבקש תמונה של המטבחון שלהם, ואם יש בו מוצר שחסר במשחק, להגיד לי.</small></div></label></li>
+      <li><label><input type="checkbox"><div><b>להגדיר את המשחק</b><small>לפתוח את המשחק, לכתוב שם חברה, מספר שולחנות ולבחור 8 מוצרים. לבדוק שהקוד בסוף נפתח בטלפון.</small></div></label></li>
+      <li><label><input type="checkbox"><div><b>להדפיס דפי תשובות</b><small>אחד לכל שולחן, ועוד שניים ספייר. עטים.</small></div></label></li>
+      <li><label><input type="checkbox"><div><b>לקנות את המוצרים</b><small>לפי הרשימה למעלה, ולכסות את התוויות במדבקה.</small></div></label></li>
+      <li><label><input type="checkbox"><div><b>בתיק</b><small>מחשב, מטען, מתאם HDMI, שלט מצגות (או הטלפון), מדבקות, טושים.</small></div></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ביום עצמו</h2>
+    <ol class="run">
+      <li><time>-0:20</time><b>מגיעים ומתארגנים</b><span>מחשב למסך, המשחק במסך מלא, דף ועט על כל שולחן, המוצרים בשקית.</span></li>
+      <li><time>0:00</time><b>פתיחה</b><span>משפט על עצמך (הייטק, מפתח גוף טבעי), ואיך משחקים.</span></li>
+      <li><time>0:03–0:20</time><b>משחק הניחושים</b><span>מרימים מוצר, 20 שניות, חושפים. נקודה לשולחן הכי קרוב. ניקוד כל 3–4 מוצרים.</span></li>
+      <li><time>0:20–0:45</time><b>צהריים בעבודה</b><span>שלוש השוואות: קפיטריה, הזמנה למשרד, פגישה של ארבע.</span></li>
+      <li><time>0:45–0:55</time><b>שאלות פתוחות</b><span>אם אין שאלות: "מה הכי הפתיע אתכם היום?"</span></li>
+      <li><time>0:55</time><b>הקוד על המסך</b><span>כולם סורקים, מקבלים את הרשימה וההטבה. חטיפי חלבון לשולחן המנצח.</span></li>
+      <li><time>אחרי</time><b>תמונה, המלצה, רילס</b><span>במחיר השקה: לבקש המלצה כתובה ואישור לסרטון. לשלוח תודה לאיש הקשר באותו ערב.</span></li>
+    </ol>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+const rows = PRODUCTS.map(p => `<tr><td>${p.name}</td><td class="mut" style="font-size:14px">${p.full}</td><td>${p.price.toFixed(2)} ₪</td></tr>`).join('');
+document.getElementById('shop').innerHTML = rows;
+const go = PRODUCTS.find(p => p.name === 'חטיף חלבון GO').price;
+document.getElementById('tot').textContent = (PRODUCTS.reduce((a, p) => a + p.price, 0) + go * 6).toFixed(0) + ' ₪';
+const KEY = 'kzb-pre';
+const boxes = [...document.querySelectorAll('#pre input')];
+const st = JSON.parse(localStorage.getItem(KEY) || '[]');
+boxes.forEach((b, k) => { b.checked = !!st[k]; b.onchange = () => localStorage.setItem(KEY, JSON.stringify(boxes.map(x => x.checked))); });
+</script>
+</body>
+</html>

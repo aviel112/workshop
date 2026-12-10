@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הצעת מחיר · כמה זה באמת?</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body{padding:32px 0 80px}
+.lay{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start;max-width:1260px;margin:0 auto;padding:0 20px}
+.side{position:sticky;top:20px;display:grid;gap:12px}
+.side h1{font-size:30px}
+.side a{color:var(--mut);text-decoration:none;font-size:14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer}
+/* the paper */
+.paper{background:#fff;color:#111;border-radius:6px;width:210mm;min-height:297mm;padding:16mm 16mm 14mm;margin:0 auto;display:flex;flex-direction:column;font-size:14.5px;line-height:1.55}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:6mm}
+.ph h2{font-size:30px;letter-spacing:-.02em;line-height:1}
+.ph h2 em{font-style:normal;color:#a8823a}
+.ph .meta{text-align:left;font-size:12.5px;color:#555}
+.to{margin-top:7mm;display:flex;justify-content:space-between;gap:10mm}
+.to b{font-size:17px}
+.paper h3{font-size:15px;margin-top:8mm;color:#a8823a;letter-spacing:.01em}
+.paper ul{margin:2mm 5mm 0 0;padding:0}
+.paper li{margin-top:1mm}
+.ptbl{width:100%;border-collapse:collapse;margin-top:3mm}
+.ptbl th{text-align:right;font-size:12px;color:#666;font-weight:600;border-bottom:1.5px solid #111;padding:2mm 0}
+.ptbl td{padding:3mm 0;border-bottom:1px solid #ddd;vertical-align:top}
+.ptbl td:last-child,.ptbl th:last-child{text-align:left;white-space:nowrap}
+.ptbl s{color:#999;margin-right:6px;font-size:.9em}
+.ptbl tr.tot td{border-bottom:0;font-weight:800;font-size:18px;padding-top:4mm}
+.note{background:#f6f1e7;border-radius:4mm;padding:4mm 5mm;margin-top:6mm;font-size:13.5px}
+.pf{margin-top:auto;padding-top:8mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#555}
+.sig{border-top:1px solid #999;width:60mm;padding-top:2mm;text-align:center}
+@media (max-width:1100px){.lay{grid-template-columns:1fr}.side{position:static}.paper{width:100%;min-height:auto}}
+@media print{@page{size:A4;margin:0}body{background:#fff;padding:0}.side{display:none}.lay{display:block;padding:0}.paper{border-radius:0;width:210mm;height:297mm}}
+</style>
+</head>
+<body>
+<div class="lay">
+  <aside class="side card">
+    <a href="./">← לכל הערכה</a>
+    <h1>הצעת מחיר</h1>
+    <div class="f"><label for="co">חברה</label><input id="co" placeholder="למשל: וויקס"></div>
+    <div class="f"><label for="who">לכבוד</label><input id="who" placeholder="שם ותפקיד"></div>
+    <div class="f"><label for="prod">מה</label><select id="prod"></select></div>
+    <label class="chk"><input type="checkbox" id="launch" checked> מחיר השקה (3 הסדנאות הראשונות)</label>
+    <div class="f"><label for="ppl">משתתפים</label><input id="ppl" inputmode="numeric" placeholder="למשל 40"></div>
+    <div class="f"><label for="when">מתי ואיפה</label><input id="when" placeholder="למשל: 14.1, משרדי החברה בתל אביב"></div>
+    <div class="f"><label for="vat">מע״מ</label><select id="vat"><option value="plus">המחירים לא כוללים מע״מ</option><option value="incl">המחירים כוללים מע״מ</option><option value="exempt">עוסק פטור, אין מע״מ</option></select></div>
+    <div class="f"><label for="pay">תנאי תשלום</label><input id="pay" value="שוטף + 30 מיום הסדנה"></div>
+    <label class="chk"><input type="checkbox" id="perk" checked> להוסיף הטבה לעובדים</label>
+    <button class="gold" onclick="print()">לשמור כ-PDF / להדפיס</button>
+    <p class="mut" style="font-size:13px">בחלון ההדפסה בוחרים "שמירה כ-PDF" ושולחים בוואטסאפ או במייל.</p>
+  </aside>
+
+  <article class="paper" id="paper" aria-label="תצוגת הצעת המחיר"></article>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const P = {
+  office: { t: 'סדנה במשרד, "כמה זה באמת?"', price: 2500, launch: 1800, inc: ['שעה אחת במשרדים שלכם, עד 80 משתתפים', 'משחק ניחושים עם מוצרים מהמטבחון שלכם, בקבוצות לפי שולחנות', 'חלק "צהריים בעבודה": מה לבחור בקפיטריה ובהזמנה למשרד', 'שאלות פתוחות', 'דף לכל עובד: רשימת 25 נשנושים, כל המספרים מהסדנה, והטבה אישית'], need: ['חדר עם מסך או מקרן וחיבור HDMI', 'שולחנות לקבוצות של 6–8', '20 דקות להתארגנות לפני'] },
+  zoom: { t: 'סדנה בזום, "כמה זה באמת?"', price: 1500, launch: null, inc: ['שעה אחת בזום, ללא הגבלת משתתפים', 'משחק ניחושים בצ׳אט, עם ניקוד', 'חלק "צהריים בעבודה" ושאלות פתוחות', 'דף לכל עובד: רשימת 25 נשנושים, כל המספרים מהסדנה, והטבה אישית'], need: ['קישור לזום שנשלח לעובדים', 'מישהו מהצד שלכם שמנהל את ההשתקות'] },
+  day: { t: 'תחנה ביום בריאות', price: 3500, launch: null, inc: ['עד 3 שעות של תחנה פעילה', 'משחק "כמה זה באמת?" בסבבים קצרים לכל מי שעובר', 'פרס קטן למי שמנחש בטווח של 10%', 'דף לכל משתתף: רשימת 25 נשנושים והטבה אישית'], need: ['שולחן ומסך או טלוויזיה', 'חיבור לחשמל'] },
+  challenge: { t: 'אתגר 30 יום לחברה', price: 6000, launch: null, inc: ['סדנת פתיחה של שעה, "כמה זה באמת?", וכל משתתף בוחר יעד אישי', '4 שבועות: משימה שבועית בקבוצת וואטסאפ של החברה, ואני זמין לשאלות', 'מעקב שבועי אחרי העמידה ביעד', 'סדנת סיום: הכרזה על מי שעמד ביעד, תעודות ופרסים', 'סיכום מספרים בסוף: כמה השתתפו וכמה עמדו ביעד'], need: ['שני מועדים לסדנאות (פתיחה וסיום)', 'קבוצת וואטסאפ של המשתתפים, או אישור לפתוח אחת', 'פרסים לסיום (אפשר להמליץ)'] }
+};
+$('#prod').innerHTML = Object.entries(P).map(([k, v]) => `<option value="${k}">${v.t}</option>`).join('');
+const nf = n => n.toLocaleString('he-IL');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date(), until = new Date(); until.setDate(until.getDate() + 14);
+const d = x => x.toLocaleDateString('he-IL');
+const num = `${today.getFullYear() % 100}${String(today.getMonth() + 1).padStart(2, '0')}${String(today.getDate()).padStart(2, '0')}`;
+
+function draw() {
+  const p = P[$('#prod').value];
+  $('#launch').closest('label').style.display = p.launch ? '' : 'none';
+  const useL = p.launch && $('#launch').checked;
+  const price = useL ? p.launch : p.price;
+  const vat = $('#vat').value, co = $('#co').value.trim(), who = $('#who').value.trim(), ppl = $('#ppl').value.trim(), when = $('#when').value.trim();
+  const vatLine = vat === 'plus' ? 'המחירים לא כוללים מע״מ' : vat === 'incl' ? 'המחיר כולל מע״מ' : 'עוסק פטור, אין מע״מ';
+  $('#paper').innerHTML = `
+    <div class="ph"><div><h2>כמה זה <em>באמת?</em></h2><p style="margin-top:2mm">אביאל עמירה · מאמן כושר ויועץ תזונה</p></div>
+      <div class="meta">הצעת מחיר מס׳ ${num}<br>תאריך: ${d(today)}<br>בתוקף עד: ${d(until)}</div></div>
+    <div class="to"><div>לכבוד<br><b>${esc(who || '[שם ותפקיד]')}</b><br>${esc(co || '[שם החברה]')}</div>
+      <div style="text-align:left">${ppl ? 'משתתפים: ' + esc(ppl) + '<br>' : ''}${when ? esc(when) : ''}</div></div>
+    <h3>מה מקבלים</h3><ul>${p.inc.map(x => `<li>${x}</li>`).join('')}</ul>
+    <table class="ptbl"><thead><tr><th>פירוט</th><th>מחיר</th></tr></thead><tbody>
+      <tr><td><b>${p.t}</b>${useL ? '<br><span style="font-size:12.5px;color:#666">מחיר השקה לשלוש החברות הראשונות. בתמורה: המלצה קצרה ואישור לצלם קטע מהסדנה</span>' : ''}</td><td><bdi>${nf(price)} ₪</bdi>${useL ? ` <s><bdi>${nf(p.price)} ₪</bdi></s>` : ''}</td></tr>
+      <tr class="tot"><td>סה״כ</td><td><bdi>${nf(price)} ₪</bdi></td></tr></tbody></table>
+    <p style="font-size:12.5px;color:#666;margin-top:2mm">${vatLine} · ${esc($('#pay').value.trim())}</p>
+    ${$('#perk').checked ? `<div class="note"><b>הטבה לעובדים:</b> כל עובד שמשתתף מקבל חודש ראשון של ליווי אישי ב-500 ₪ במקום 800 ₪. אין התחייבות של החברה.</div>` : ''}
+    <h3>מה צריך מכם</h3><ul>${p.need.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h3>מי מעביר</h3><p style="margin-top:1mm">אביאל עמירה, מפתח גוף טבעי ולשעבר מפתח תוכנה בסטארט-אפ. מאמן כושר ויועץ תזונה מראשון לציון, ויוצר הסדרה "כמה זה באמת?" ברשתות (@avielife1).</p>
+    <div class="pf"><div>טלפון ווואטסאפ: 053-7718200<br>aviel112.github.io/workshop</div><div class="sig">אישור ההזמנה (חתימה וחותמת)</div></div>`;
+}
+document.querySelectorAll('input,select').forEach(x => x.addEventListener('input', draw));
+const q = new URLSearchParams(location.search);
+if (q.get('c')) $('#co').value = q.get('c');
+if (q.get('p') && P[q.get('p')]) $('#prod').value = q.get('p');
+draw();
+</script>
+</body>
+</html>

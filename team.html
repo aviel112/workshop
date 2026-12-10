@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>כמה זה באמת? · מה לוקחים הביתה</title>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+body{min-height:100svh}
+.hero{position:relative;height:42svh;min-height:280px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.1) 40%,#000)}
+.head{margin-top:-70px;position:relative}
+.eyebrow{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+.lead{color:var(--mut2);margin-top:12px;max-width:40ch;font-size:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.full{grid-column:1/-1}
+.err{color:var(--bad);font-size:14px}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--bad)}
+form .gold{grid-column:1/-1;padding:17px;font-size:17px;margin-top:4px}
+.fine{grid-column:1/-1;color:var(--mut);font-size:13.5px;text-align:center}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.goals label{position:relative;cursor:pointer}
+.goals input{position:absolute;opacity:0;width:1px;height:1px}
+.goals span{display:block;background:var(--soft2);border:1px solid transparent;border-radius:16px;padding:14px;font-weight:600;font-size:15.5px;transition:border-color .2s,background .2s}
+.goals span small{display:block;color:var(--mut);font-weight:400;font-size:13.5px;margin-top:2px}
+.goals input:checked+span{border-color:var(--gold);background:#2a2418}
+.goals input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+section{padding-top:56px}
+.give{display:grid;gap:12px;margin-top:20px}
+.give a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;background:var(--soft);border-radius:20px;padding:20px 22px;transition:background .2s}
+.give a:hover{background:var(--soft2)}
+.give b{font-size:18px}
+.give small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.give i{font-style:normal;color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.tbl th{color:var(--mut);font-weight:500;font-size:13px;text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 0;border-bottom:1px solid var(--line)}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:left;width:22%}
+.tbl tr.top td:first-child:after{content:"בחירה טובה";margin-right:8px;font-size:12px;color:#111;background:var(--gold);border-radius:99px;padding:2px 8px;font-weight:700;vertical-align:2px}
+.offer{background:linear-gradient(160deg,#1d1810,#0e0e10 60%);border:1px solid #3a2f1c;border-radius:26px;padding:28px;margin-top:20px}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.price b{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--gold)}
+.price s{color:var(--mut);font-size:22px}
+.offer ul{list-style:none;display:grid;gap:8px;margin-top:16px;color:var(--mut2)}
+.offer li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:10px;vertical-align:3px}
+.offer .gold{margin-top:22px;width:100%}
+.steps{list-style:none;margin-top:18px}
+.steps li{display:grid;grid-template-columns:84px 1fr;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps time{grid-row:span 2;color:var(--gold);font-weight:700}
+.steps span{color:var(--mut)}
+footer{margin-top:70px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:520px){form,.goals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero"><img src="img/hero.jpg" alt="אביאל עמירה במכון" width="1350" height="1800"></div>
+
+<!-- gate -->
+<div id="gate" class="wrap head">
+  <p class="eyebrow" id="gEye">אחרי הסדנה</p>
+  <h1 id="gH">מה לוקחים <em>הביתה</em></h1>
+  <p class="lead" id="gLead">רשימת 25 נשנושים עד 150 קלוריות, כל המספרים מהסדנה, והטבה לעובדים. כמה פרטים ונפתח לכם הכול.</p>
+  <form id="f" novalidate>
+    <div class="f"><label for="fn">שם פרטי</label><input id="fn" name="fn" autocomplete="given-name" required><p class="err" aria-live="polite"></p></div>
+    <div class="f"><label for="ln">שם משפחה</label><input id="ln" name="ln" autocomplete="family-name" required><p class="err" aria-live="polite"></p></div>
+    <div class="f"><label for="age">גיל</label><input id="age" name="age" inputmode="numeric" maxlength="2" required><p class="err" aria-live="polite"></p></div>
+    <div class="f"><label for="ph">טלפון</label><input id="ph" name="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-1234567" required><p class="err" aria-live="polite"></p></div>
+    <div class="f full" id="coBox"><label for="co">איפה אתם עובדים?</label><input id="co" name="co" autocomplete="organization"></div>
+    <div class="f full" id="goalBox" hidden>
+      <span class="lbl" id="goalLbl">היעד שלי ל-30 יום</span>
+      <div class="goals" role="radiogroup" aria-labelledby="goalLbl">
+        <label><input type="radio" name="goal" value="7,000 צעדים ביום" checked><span>7,000 צעדים ביום<small>הכי קל להתחיל</small></span></label>
+        <label><input type="radio" name="goal" value="חלבון בכל ארוחה"><span>חלבון בכל ארוחה<small>שובע עד הערב</small></span></label>
+        <label><input type="radio" name="goal" value="2 ליטר מים ביום"><span>2 ליטר מים ביום<small>פחות נשנושים מצמא</small></span></label>
+        <label><input type="radio" name="goal" value="בלי מתוק אחרי 20:00"><span>בלי מתוק אחרי 20:00<small>הכי קשה, הכי משתלם</small></span></label>
+      </div>
+    </div>
+    <button class="gold" id="fBtn">לפתוח</button>
+    <p class="fine">הפרטים מגיעים רק לאביאל. בלי דיוור.</p>
+  </form>
+</div>
+
+<!-- after workshop -->
+<main id="take" class="wrap head" hidden>
+  <p class="eyebrow">תודה שהייתם</p>
+  <h1>הנה מה <em>שהבטחתי</em></h1>
+  <section style="padding-top:28px">
+    <div class="give">
+      <a href="https://drive.google.com/file/d/1ZeSzx8TsSXnOHa_bSaH-9bVnP1AmsBKR/view?usp=sharing" target="_blank" rel="noopener"><div><b>25 נשנושים עד 150 קלוריות</b><small>מתוק, מלוח וחלבוני. לשמור בטלפון.</small></div><i>לפתוח</i></a>
+      <a href="#nums"><div><b>כל המספרים מהסדנה</b><small>12 מוצרים מהמטבחון, מסודרים לפי קלוריות</small></div><i>לראות</i></a>
+      <a href="#offer"><div><b>חודש ראשון ב-500 ₪</b><small>הטבה לעובדים בלבד</small></div><i>לפרטים</i></a>
+    </div>
+  </section>
+  <section id="nums">
+    <h2>כל המספרים</h2>
+    <p class="mut" style="margin-top:6px">ליחידה אחת. ערכי תווית ומחירים מרמי לוי, דצמבר 2026.</p>
+    <table class="tbl"><thead><tr><th>מוצר</th><th>קלוריות</th><th>חלבון</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+  <section id="offer">
+    <div class="offer">
+      <p class="eyebrow">הטבה לעובדים</p>
+      <h2>ליווי אחד על אחד</h2>
+      <div class="price"><b>500 ₪</b><s>800 ₪</s><span class="mut">לחודש הראשון</span></div>
+      <ul><li>אימון משותף איתי במכון, אני מתאמן יחד איתך</li><li>תפריט אישי ואפליקציה למעקב</li><li>זמין בוואטסאפ כל יום</li><li>שקילות והיקפים קבועים</li></ul>
+      <a class="gold" id="waOffer" target="_blank" rel="noopener">רוצה את ההטבה</a>
+    </div>
+  </section>
+</main>
+
+<!-- challenge -->
+<main id="chal" class="wrap head" hidden>
+  <p class="eyebrow">אתגר 30 יום</p>
+  <h1>נרשמתם. <em id="cGoal"></em></h1>
+  <p class="lead">מחר מתחילים. ככה זה הולך:</p>
+  <ol class="steps">
+    <li><time>כל ראשון</time><b>משימה של השבוע</b><span>מגיעה בקבוצת הוואטסאפ של החברה.</span></li>
+    <li><time>כל חמישי</time><b>מסמנים וי</b><span>עמדתם ביעד? עונים בקבוצה וזה נספר.</span></li>
+    <li><time>יום 30</time><b>סדנת סיום</b><span>מכריזים מי עמד ביעד, ויש פרסים.</span></li>
+  </ol>
+  <section>
+    <div class="give">
+      <a href="https://drive.google.com/file/d/1ZeSzx8TsSXnOHa_bSaH-9bVnP1AmsBKR/view?usp=sharing" target="_blank" rel="noopener"><div><b>25 נשנושים עד 150 קלוריות</b><small>יעזור לכם לעמוד ביעד</small></div><i>לפתוח</i></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">אביאל עמירה · מאמן כושר ויועץ תזונה · <a href="https://www.instagram.com/avielife1/">@avielife1</a></div></footer>
+
+<script src="kit/data.js"></script>
+<script>
+const LEAD_URL = 'https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec';
+const qs = new URLSearchParams(location.search);
+const CO = (qs.get('c') || '').trim();
+const CH = qs.get('mode') === 'challenge';
+const KEY = 'kzb-team-' + (CH ? 'ch' : 'ws');
+const $ = s => document.querySelector(s);
+
+if (CO) { $('#co').value = CO; $('#coBox').hidden = true; }
+if (CH) {
+  $('#gEye').textContent = 'אתגר 30 יום' + (CO ? ' · ' + CO : '');
+  $('#gH').innerHTML = 'בוחרים <em>יעד אחד</em>';
+  $('#gLead').textContent = 'יעד אחד ל-30 יום. משימה בשבוע בוואטסאפ, ובסוף מכריזים מי עמד בזה.';
+  $('#goalBox').hidden = false; $('#fBtn').textContent = 'אני בפנים';
+}
+
+const rules = {
+  fn: v => v.trim().length >= 2 || 'כתבו שם פרטי',
+  ln: v => v.trim().length >= 2 || 'כתבו שם משפחה',
+  age: v => (/^\d{2}$/.test(v.trim()) && +v >= 16 && +v <= 90) || 'גיל במספרים',
+  ph: v => /^0\d{8,9}$/.test(v.replace(/[\s-]/g, '')) || 'מספר ישראלי, למשל 050-1234567'
+};
+const els = Object.keys(rules).map(k => document.getElementById(k));
+const check = el => { const r = rules[el.id](el.value), bad = r !== true; el.setAttribute('aria-invalid', bad); el.parentElement.querySelector('.err').textContent = bad ? r : ''; return !bad; };
+els.forEach(el => el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && check(el)));
+
+function open(data) {
+  $('#gate').hidden = true;
+  if (CH) { $('#chal').hidden = false; $('#cGoal').textContent = data.goal || ''; }
+  else {
+    $('#take').hidden = false;
+    const best = new Set([...PRODUCTS].sort((a, b) => b.protein / b.kcal - a.protein / a.kcal).slice(0, 3).map(p => p.name));
+    $('#rows').innerHTML = [...PRODUCTS].sort((a, b) => a.kcal - b.kcal).map(p => `<tr class="${best.has(p.name) ? 'top' : ''}"><td>${p.name} <span class="mut" style="font-size:13px">${p.unit}</span></td><td>${p.kcal}</td><td>${p.protein} ג׳</td></tr>`).join('');
+    const msg = `היי אביאל, אני ${data.fn || ''}${data.co ? ' מ' + data.co : ''}, הייתי בסדנה ורוצה את ההטבה לעובדים`;
+    $('#waOffer').href = 'https://wa.me/972537718200?text=' + encodeURIComponent(msg);
+  }
+  scrollTo(0, 0);
+}
+const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+if (saved) open(saved);
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!els.map(check).every(Boolean)) { els.find(x => x.getAttribute('aria-invalid') === 'true').focus(); return; }
+  const btn = $('#fBtn'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'רגע…';
+  const d = Object.fromEntries(new FormData(e.target));
+  const co = (d.co || CO).trim();
+  const data = { fn: d.fn.trim(), co, goal: d.goal || '' };
+  const payload = {
+    api: 'lead', funnel: CH ? 'corporate-challenge' : 'corporate-employee',
+    name: `${d.fn.trim()} ${d.ln.trim()}`, phone: d.ph.replace(/[\s-]/g, ''), age: d.age.trim(),
+    notes: CH ? `אתגר 30 יום · ${co || 'חברה לא צוינה'} · יעד: ${d.goal}` : `עובד/ת אחרי סדנה · ${co || 'חברה לא צוינה'}`
+  };
+  try { await fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) }); } catch (_) {}
+  localStorage.setItem(KEY, JSON.stringify(data));
+  open(data);
+});
+</script>
+</body>
+</html>
