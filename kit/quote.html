@@ -14,14 +14,14 @@ body{padding:32px 0 80px}
 .side a{color:var(--mut);text-decoration:none;font-size:14px}
 .chk{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer}
 /* the paper */
-.paper{background:#fff;color:#111;border-radius:6px;width:210mm;min-height:297mm;padding:16mm 16mm 14mm;margin:0 auto;display:flex;flex-direction:column;font-size:14.5px;line-height:1.55}
+.paper{background:#fff;color:#111;border-radius:6px;width:210mm;min-height:297mm;padding:14mm 16mm 12mm;margin:0 auto;display:flex;flex-direction:column;font-size:14px;line-height:1.5}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:6mm}
 .ph h2{font-size:30px;letter-spacing:-.02em;line-height:1}
 .ph h2 em{font-style:normal;color:#a8823a}
 .ph .meta{text-align:left;font-size:12.5px;color:#555}
 .to{margin-top:7mm;display:flex;justify-content:space-between;gap:10mm}
 .to b{font-size:17px}
-.paper h3{font-size:15px;margin-top:8mm;color:#a8823a;letter-spacing:.01em}
+.paper h3{font-size:15px;margin-top:6mm;color:#a8823a;letter-spacing:.01em}
 .paper ul{margin:2mm 5mm 0 0;padding:0}
 .paper li{margin-top:1mm}
 .ptbl{width:100%;border-collapse:collapse;margin-top:3mm}
@@ -30,8 +30,10 @@ body{padding:32px 0 80px}
 .ptbl td:last-child,.ptbl th:last-child{text-align:left;white-space:nowrap}
 .ptbl s{color:#999;margin-right:6px;font-size:.9em}
 .ptbl tr.tot td{border-bottom:0;font-weight:800;font-size:18px;padding-top:4mm}
-.note{background:#f6f1e7;border-radius:4mm;padding:4mm 5mm;margin-top:6mm;font-size:13.5px}
-.pf{margin-top:auto;padding-top:8mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#555}
+.note{background:#f6f1e7;border-radius:4mm;padding:3mm 5mm;margin-top:5mm;font-size:13.5px}
+.pf{margin-top:auto;padding-top:6mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:#555}
+.terms{margin:2mm 5mm 0 0;padding:0;font-size:12.5px;color:#333;line-height:1.5}
+.terms li{margin-top:.6mm}
 .sig{border-top:1px solid #999;width:60mm;padding-top:2mm;text-align:center}
 @media (max-width:1100px){.lay{grid-template-columns:1fr}.side{position:static}.paper{width:100%;min-height:auto}}
 @media print{@page{size:A4;margin:0}body{background:#fff;padding:0}.side{display:none}.lay{display:block;padding:0}.paper{border-radius:0;width:210mm;height:297mm}}
@@ -51,6 +53,7 @@ body{padding:32px 0 80px}
     <div class="f"><label for="vat">מע״מ</label><select id="vat"><option value="plus">המחירים לא כוללים מע״מ</option><option value="incl">המחירים כוללים מע״מ</option><option value="exempt">עוסק פטור, אין מע״מ</option></select></div>
     <div class="f"><label for="pay">תנאי תשלום</label><input id="pay" value="שוטף + 30 מיום הסדנה"></div>
     <label class="chk"><input type="checkbox" id="perk" checked> להוסיף הטבה לעובדים</label>
+    <label class="chk"><input type="checkbox" id="terms" checked> להוסיף תנאי ביטול ודחייה</label>
     <button class="gold" onclick="print()">לשמור כ-PDF / להדפיס</button>
     <p class="mut" style="font-size:13px">בחלון ההדפסה בוחרים "שמירה כ-PDF" ושולחים בוואטסאפ או במייל.</p>
   </aside>
@@ -73,6 +76,15 @@ const today = new Date(), until = new Date(); until.setDate(until.getDate() + 14
 const d = x => x.toLocaleDateString('he-IL');
 const num = `${today.getFullYear() % 100}${String(today.getMonth() + 1).padStart(2, '0')}${String(today.getDate()).padStart(2, '0')}`;
 
+function termsFor(k) {
+  const t = [
+    'דחייה: אפשר לדחות פעם אחת בלי עלות, בהודעה בכתב עד 7 ימים לפני המועד. המועד החדש נקבע בתיאום, בתוך 60 יום.',
+    'ביטול (בהודעה בכתב): עד 14 ימים לפני המועד בלי עלות. 4 עד 13 ימים לפני: 50% מהמחיר. 3 ימים לפני או פחות: המחיר המלא.'
+  ];
+  if (k === 'challenge') t.push('אחרי סדנת הפתיחה האתגר כבר יצא לדרך, ולכן לא ניתן לבטל אותו.');
+  t.push('אם אני לא יכול להגיע (מחלה או מקרה חירום), קובעים מועד חלופי בתיאום. אם אין מועד שמתאים לכם, אין חיוב ואין קנס.');
+  return t;
+}
 function draw() {
   const p = P[$('#prod').value];
   $('#launch').closest('label').style.display = p.launch ? '' : 'none';
@@ -92,6 +104,7 @@ function draw() {
     <p style="font-size:12.5px;color:#666;margin-top:2mm">${vatLine} · ${esc($('#pay').value.trim())}</p>
     ${$('#perk').checked ? `<div class="note"><b>הטבה לעובדים:</b> כל עובד שמשתתף מקבל חודש ראשון של ליווי אישי ב-500 ₪ במקום 800 ₪. אין התחייבות של החברה.</div>` : ''}
     <h3>מה צריך מכם</h3><ul>${p.need.map(x => `<li>${x}</li>`).join('')}</ul>
+    ${$('#terms').checked ? `<h3>ביטול ודחייה</h3><ul class="terms">${termsFor($('#prod').value).map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
     <h3>מי מעביר</h3><p style="margin-top:1mm">אביאל עמירה, מפתח גוף טבעי ולשעבר מפתח תוכנה בסטארט-אפ. מאמן כושר ויועץ תזונה מראשון לציון, ויוצר הסדרה "כמה זה באמת?" ברשתות (@avielife1).</p>
     <div class="pf"><div>טלפון ווואטסאפ: 053-7718200<br>aviel112.github.io/workshop</div><div class="sig">אישור ההזמנה (חתימה וחותמת)</div></div>`;
 }
