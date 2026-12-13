@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>לוח המכירות · סדנאות לחברות</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body{padding:40px 0 90px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top a{color:var(--mut);text-decoration:none;font-size:15px}
+.lead{color:var(--mut2);margin-top:8px;max-width:60ch}
+section{padding-top:44px}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.kpi div{background:var(--soft);border-radius:18px;padding:16px 16px 14px}
+.kpi b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.kpi b small{font-size:14px;color:var(--mut);font-weight:600;margin-right:8px;letter-spacing:0}
+.kpi span{display:block;color:var(--mut2);font-size:14px;margin-top:6px}
+.kpi i{display:block;height:4px;border-radius:4px;background:var(--soft2);margin-top:10px;overflow:hidden}
+.kpi i em{display:block;height:100%;background:var(--gold)}
+.kpi .ok i em{background:var(--good)}
+.wk{display:flex;align-items:center;gap:10px;margin-top:6px;color:var(--mut)}
+.wk button{all:unset;cursor:pointer;padding:4px 10px;border-radius:999px;background:var(--soft2);color:var(--fg);font-size:14px}
+.due{list-style:none;margin-top:14px}
+.due li{background:var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:10px}
+.due .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.due .h b{font-size:17px}
+.due .h small{color:var(--gold);font-weight:700}
+.due pre{white-space:pre-wrap;font:inherit;color:var(--mut2);font-size:15.5px;line-height:1.6;margin-top:10px;background:#0b0b0c;border-radius:12px;padding:12px 14px}
+.due .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{color:var(--mut);margin-top:12px}
+.addf{display:grid;grid-template-columns:1.3fr 1.1fr .9fr 1fr;gap:10px;margin-top:14px;align-items:end}
+.addf .wide{grid-column:1/-2}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer;margin-top:10px;color:var(--mut2)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.filters button{all:unset;cursor:pointer;padding:7px 13px;border-radius:999px;background:var(--soft);color:var(--mut2);font-size:14px}
+.filters button[aria-pressed=true]{background:var(--gold);color:#111;font-weight:700}
+.tw{overflow-x:auto;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;min-width:760px}
+.tbl th{color:var(--mut);font-weight:500;font-size:13px;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}
+.tbl td b{display:block}
+.tbl td small{color:var(--mut);font-size:13px}
+.tbl select,.tbl input{padding:8px 10px;font-size:14px;border-radius:10px}
+.tbl input[type=date]{width:150px}
+.tbl .x{all:unset;cursor:pointer;color:var(--mut);padding:4px 8px;border-radius:8px}
+.tbl .x:hover{color:var(--bad)}
+.ch{width:100%;border-collapse:collapse;margin-top:12px;max-width:620px}
+.ch th{color:var(--mut);font-weight:500;font-size:13px;text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
+.ch td{padding:9px 0;border-bottom:1px solid var(--line)}
+.ch td:not(:first-child),.ch th:not(:first-child){text-align:center}
+.msgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.msg{background:var(--soft);border-radius:18px;padding:16px 18px}
+.msg header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msg h3{font-size:16px}
+.msg h3 small{display:block;color:var(--gold);font-size:13px;font-weight:700}
+.msg pre{white-space:pre-wrap;font:inherit;color:var(--mut2);margin-top:10px;font-size:15px;line-height:1.6}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:760px){.kpi{grid-template-columns:repeat(2,1fr)}.addf{grid-template-columns:1fr}.addf .wide{grid-column:auto}.msgs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><a href="./">← לכל הערכה</a><h1 style="margin-top:8px">לוח <em>המכירות</em></h1></div></div>
+  <p class="lead">כל חברה שפנית אליה, מה השלב שלה ומתי מקפיצים לה הודעה. המעקבים יוצאים לבד לפי הסדר: אחרי 3 ימים, אחרי שבוע ואחרי שבועיים. חמשת המדדים של השבוע נספרים לבד.</p>
+
+  <section>
+    <h2>השבוע</h2>
+    <div class="wk"><button id="wPrev" aria-label="שבוע קודם">→</button><span id="wLbl"></span><button id="wNext" aria-label="שבוע הבא">←</button></div>
+    <div class="kpi" id="kpi"></div>
+  </section>
+
+  <section>
+    <h2>להיום</h2>
+    <ul class="due" id="due"></ul>
+  </section>
+
+  <section>
+    <h2>פנייה חדשה</h2>
+    <div class="addf">
+      <div class="f"><label for="aName">חברה</label><input id="aName" placeholder="למשל: אלקטרה"></div>
+      <div class="f"><label for="aWho">איש קשר ותפקיד</label><input id="aWho" placeholder="למשל: דנה, רווחה"></div>
+      <div class="f"><label for="aCh">ערוץ</label><select id="aCh"></select></div>
+      <div class="f"><label for="aSize">עובדים (לא חובה)</label><input id="aSize" inputmode="numeric" placeholder="למשל 120"></div>
+      <div class="f wide"><label for="aNote">איך הגעת, טלפון או קישור (לא חובה)</label><input id="aNote" placeholder="למשל: אחותו של יהב עובדת שם"></div>
+      <button class="gold" id="add">להוסיף</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="aTodo"> עוד לא שלחתי, רק לשמור ברשימה</label>
+  </section>
+
+  <section>
+    <h2>כל הפניות</h2>
+    <div class="filters" id="filters"></div>
+    <div class="tw"><table class="tbl"><thead><tr><th>חברה</th><th>ערוץ</th><th>שלב</th><th>מעקב הבא</th><th>הערות</th><th>שווי</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>מה עובד</h2>
+    <p class="mut" style="margin-top:6px">מכל הזמנים. בסוף כל חודש מכפילים את הערוץ שסוגר, ומורידים את מה שלא עונה.</p>
+    <table class="ch"><thead><tr><th>ערוץ</th><th>פניות</th><th>ענו</th><th>שיחות</th><th>נסגרו</th></tr></thead><tbody id="chs"></tbody></table>
+  </section>
+
+  <section>
+    <h2>ההודעות</h2>
+    <p class="mut" style="margin-top:6px">[שם] מחליפים בשם. אפשר לשנות ניסוח, רק לא להאריך.</p>
+    <div class="msgs" id="msgs"></div>
+  </section>
+
+  <div class="foot">
+    <button class="btn" id="agents">להוסיף את רשימת הסוכנים</button>
+    <button class="btn" id="exp">להעתיק גיבוי</button>
+    <button class="btn" id="imp">לשחזר מגיבוי</button>
+  </div>
+  <p class="mut" style="font-size:13px;margin-top:10px">הנתונים נשמרים בדפדפן הזה בלבד. פעם בשבוע: "להעתיק גיבוי" ולהדביק בפתקים.</p>
+</div>
+
+<script src="agents.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PAGE = 'https://aviel112.github.io/workshop/';
+const KEY = 'kzb-pipe';
+const CH = { friend: 'מכר', li: 'לינקדאין', mail: 'מייל', agent: 'סוכן', ig: 'אינסטגרם', page: 'הגיע מהדף' };
+const ST = [['todo', 'לשלוח'], ['sent', 'נשלחה פנייה'], ['replied', 'ענו'], ['call', 'הייתה שיחה'], ['quote', 'הצעה יצאה'], ['won', 'נסגר'], ['lost', 'לא עכשיו']];
+const STN = Object.fromEntries(ST);
+const FLOW = ['sent', 'replied', 'call', 'quote', 'won'];
+
+const M = {
+  friend: ['פנייה למכר', 'וואטסאפ', `היי [שם], אני פותח סדנה לחברות: שעה של "כמה זה באמת?" עם האוכל מהמטבחון של המשרד. העובדים מנחשים קלוריות, חלבון ומחיר, ואז הופכים את התווית.\nמי אחראי אצלכם על רווחה? אם אפשר לחבר אותי, הנה הדף: ${PAGE}`],
+  hr: ['אחראי רווחה או משאבי אנוש', 'לינקדאין או מייל', `שלום [שם], אני אביאל עמירה, מאמן כושר ויועץ תזונה, ולפני זה מפתח תוכנה בסטארט-אפ. ברשתות מכירים אותי מהסרטונים "כמה זה באמת?" על מספרים מהסופר, ושלושה מהם הגיעו יחד ל-850 אלף צפיות.\nבניתי מזה סדנה של שעה לעובדים: מביאים את האוכל שבאמת יש אצלכם במשרד, וכל שולחן מנחש כמה קלוריות, חלבון וכסף יש בו. בלי שקפים ובלי הטפה.\nאפשר לשלוח הצעה לתאריך בינואר או בפברואר? הפרטים כאן: ${PAGE}`],
+  budget: ['תקציב שנשאר לסוף השנה', 'עד 24.12 בלבד', `שלום [שם], אם נשאר אצלכם תקציב רווחה ל-2026, אפשר עוד לקבוע לפני 31.12 סדנה של שעה לעובדים, "כמה זה באמת?": משחק ניחושים עם האוכל מהמטבחון, במשרד או בזום, וחשבונית עוד השנה.\nהפרטים כאן: ${PAGE}\nלשריין מועד?`],
+  agent: ['חברת רווחה או סוכנות מרצים', 'מייל או טופס באתר', `שלום, אני אביאל עמירה, מאמן כושר ויועץ תזונה. יש לי סדנה של שעה לעובדים, "כמה זה באמת?": משחק ניחושים עם האוכל מהמטבחון של החברה. עובדת במשרד, בזום וכתחנה ביום בריאות.\nהיא נשענת על סדרת הסרטונים שלי באותו שם, שלושה מהם הגיעו יחד ל-850 אלף צפיות.\nאשמח להיכנס לקטלוג שלכם. הדף עם כל הפרטים: ${PAGE}`],
+  f1: ['מעקב ראשון', 'אחרי 3 ימים', `היי [שם], רק מקפיץ את ההודעה שלי על הסדנה לעובדים. אם זה לא אצלך, אשמח לדעת למי כדאי לפנות.`],
+  f2: ['מעקב שני', 'אחרי שבוע', `היי [שם], טעימה קטנה מהסדנה: יוגורט חלבון ויוגורט תות עולים כמעט אותו דבר במטבחון, אבל באחד יש 20 גרם חלבון ובשני פחות מ-5. ככה נראית כל השעה, רק עם המוצרים שלכם.\nלשלוח הצעה לתאריך בינואר?`],
+  f3: ['מעקב אחרון', 'אחרי שבועיים', `היי [שם], לא רוצה להציף. אם סדנה לעובדים או יום בריאות יעלו אצלכם ברבעון הקרוב, הכול כאן: ${PAGE}\nבהצלחה!`],
+  call: ['לקבוע שיחה', 'כשענו', `תודה [שם]! הכי פשוט זה עשר דקות בטלפון: אני שואל כמה שאלות על הצוות ועל המשרד, ושולח הצעה מסודרת באותו יום. מתי נוח, מחר או ביום שלישי?`],
+  sentq: ['אחרי השיחה, עם ההצעה', 'באותו יום', `תודה על השיחה! מצרף את הצעת המחיר לתאריך שדיברנו עליו. היא בתוקף לשבועיים, ומחיר ההשקה שמור לשלוש החברות הראשונות.\nאם צריך משהו בשביל האישור הפנימי, סרטון קצר או פרטי ספק, אני כאן.`],
+  fq: ['מעקב אחרי הצעה', 'אחרי 3 ימים', `היי [שם], רציתי לבדוק שההצעה הגיעה ואם יש שאלות. אם התאריך עדיין מתאים, אשריין אותו ביומן.`],
+  after: ['אחרי הסדנה', 'באותו ערב', `תודה שאירחתם אותי היום! היה כיף לראות את כולם מתווכחים על הקרמבו.\nשתי בקשות קטנות: המלצה של שתיים-שלוש שורות על הסדנה, ואם יש עוד מישהו שאחראי על רווחה ושזה יכול להתאים לו, אשמח להכיר.`]
+};
+
+let S = JSON.parse(localStorage.getItem(KEY) || 'null') || { items: [], agentsAdded: false };
+let filter = 'open', wOff = 0;
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+const today = () => iso(new Date());
+const plus = (n, from) => { const d = from ? new Date(from + 'T12:00') : new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const heb = s => s ? new Date(s + 'T12:00').toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }) : '';
+
+function setStage(it, st) {
+  const t = today();
+  it.st = st; it.h = it.h || {};
+  const k = FLOW.indexOf(st);
+  if (k >= 0) FLOW.slice(0, k + 1).forEach(s => { if (!it.h[s]) it.h[s] = t; });
+  if (st === 'lost') it.h.lost = t;
+  if (st === 'sent') { it.fu = 0; it.next = plus(3); }
+  else if (st === 'replied') it.next = plus(0);
+  else if (st === 'call') it.next = plus(0);
+  else if (st === 'quote') it.next = plus(3);
+  else it.next = '';
+}
+function dueMsg(it) {
+  if (it.st === 'todo') return it.ch === 'friend' ? 'friend' : it.ch === 'agent' ? 'agent' : 'hr';
+  if (it.st === 'sent') return ['f1', 'f2', 'f3'][it.fu || 0] || 'f3';
+  if (it.st === 'replied') return 'call';
+  if (it.st === 'call') return 'sentq';
+  if (it.st === 'quote') return 'fq';
+  return null;
+}
+function markDone(it) {
+  if (it.st === 'todo') { setStage(it, 'sent'); return; }
+  if (it.st === 'sent') {
+    it.fu = (it.fu || 0) + 1;
+    if (it.fu >= 3) { it.st = 'lost'; it.h.lost = today(); it.next = ''; it.note = (it.note ? it.note + ' · ' : '') + 'לא ענו אחרי 3 מעקבים'; }
+    else it.next = plus(it.fu === 1 ? 4 : 7);
+    return;
+  }
+  if (it.st === 'call') { setStage(it, 'quote'); return; }
+  it.next = plus(3);
+}
+
+function weekRange() {
+  const d = new Date(); d.setHours(12); d.setDate(d.getDate() - d.getDay() + wOff * 7);
+  const a = iso(d); const e = new Date(d); e.setDate(e.getDate() + 6);
+  return [a, iso(e)];
+}
+function drawKpi() {
+  const [a, b] = weekRange();
+  $('#wLbl').textContent = wOff === 0 ? `השבוע, ${heb(a)} עד ${heb(b)}` : `${heb(a)} עד ${heb(b)}`;
+  const n = s => S.items.filter(it => it.h && it.h[s] && it.h[s] >= a && it.h[s] <= b).length;
+  const K = [['sent', 'פניות שנשלחו', 35], ['replied', 'ענו', 4], ['call', 'שיחות עם מחליטים', 2], ['quote', 'הצעות מחיר', 2], ['won', 'סדנאות שנסגרו', 1]];
+  $('#kpi').innerHTML = K.map(([s, l, g]) => { const v = n(s); return `<div class="${v >= g ? 'ok' : ''}"><b>${v}<small>מתוך ${g}</small></b><span>${l}</span><i><em style="width:${Math.min(100, v / g * 100)}%"></em></i></div>`; }).join('');
+}
+function drawDue() {
+  const t = today();
+  const list = S.items.filter(it => it.next && it.next <= t && dueMsg(it)).sort((x, y) => x.next.localeCompare(y.next));
+  const todo = S.items.filter(it => it.st === 'todo' && !it.next);
+  const all = [...list, ...todo.slice(0, Math.max(0, 8 - list.length))];
+  if (!all.length) { $('#due').innerHTML = `<p class="empty">אין מעקבים להיום. ${S.items.length ? 'זה הזמן לפניות חדשות.' : 'מתחילים מ-20 הודעות למכרים: מוסיפים אותם למטה.'}</p>`; return; }
+  $('#due').innerHTML = all.map(it => {
+    const k = dueMsg(it), m = M[k], first = (it.who || '').split(/[ ,]/)[0];
+    const late = it.next && it.next < t ? ` · באיחור מ-${heb(it.next)}` : '';
+    const txt = m[2].replace('[שם]', first || '[שם]');
+    const doneL = it.st === 'todo' ? 'שלחתי' : it.st === 'call' ? 'שלחתי הצעה' : 'שלחתי מעקב';
+    return `<li data-id="${it.id}"><div class="h"><b>${esc(it.name)}${it.who ? ` · <span class="mut" style="font-weight:500">${esc(it.who)}</span>` : ''}</b><small>${m[0]} · ${STN[it.st]}${late}</small></div>
+      <pre>${esc(txt)}</pre><div class="row"><button class="gold" data-a="copy" style="padding:10px 18px;font-size:15px">להעתיק</button><button class="btn" data-a="done">${doneL}</button>${it.st !== 'todo' ? `<button class="btn" data-a="adv">${{ sent: 'ענו לי', replied: 'הייתה שיחה', call: 'נסגר!', quote: 'נסגר!' }[it.st]}</button><button class="btn" data-a="later">עוד יומיים</button>` : ''}<button class="btn" data-a="lost">לא עכשיו</button></div></li>`;
+  }).join('');
+  $('#due').querySelectorAll('li').forEach(li => {
+    const it = S.items.find(x => x.id === li.dataset.id);
+    li.querySelectorAll('button').forEach(b => b.onclick = async () => {
+      const a = b.dataset.a;
+      if (a === 'copy') { await navigator.clipboard.writeText(li.querySelector('pre').textContent).catch(() => {}); b.textContent = 'הועתק'; setTimeout(() => b.textContent = 'להעתיק', 1400); return; }
+      if (a === 'done') markDone(it);
+      if (a === 'adv') setStage(it, { sent: 'replied', replied: 'call', call: 'won', quote: 'won' }[it.st]);
+      if (a === 'later') it.next = plus(2);
+      if (a === 'lost') setStage(it, 'lost');
+      save(); draw();
+    });
+  });
+}
+function drawRows() {
+  const F = [['open', 'פתוחות'], ['todo', 'לשלוח'], ['sent', 'נשלחו'], ['replied', 'ענו'], ['call', 'שיחה'], ['quote', 'הצעה'], ['won', 'נסגרו'], ['lost', 'לא עכשיו'], ['all', 'הכול']];
+  const cnt = k => k === 'all' ? S.items.length : k === 'open' ? S.items.filter(i => !['won', 'lost'].includes(i.st)).length : S.items.filter(i => i.st === k).length;
+  $('#filters').innerHTML = F.map(([k, l]) => `<button aria-pressed="${filter === k}" data-k="${k}">${l} ${cnt(k)}</button>`).join('');
+  $('#filters').querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.k; drawRows(); });
+  const list = S.items.filter(i => filter === 'all' || (filter === 'open' ? !['won', 'lost'].includes(i.st) : i.st === filter));
+  $('#rows').innerHTML = list.length ? list.map(it => `<tr data-id="${it.id}">
+    <td><b>${esc(it.name)}</b><small>${esc(it.who || '')}${it.size ? ' · ' + esc(it.size) + ' עובדים' : ''}</small></td>
+    <td><small>${CH[it.ch] || ''}</small></td>
+    <td><select data-f="st" aria-label="שלב">${ST.map(([k, l]) => `<option value="${k}"${k === it.st ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
+    <td><input type="date" data-f="next" value="${it.next || ''}" aria-label="מעקב הבא"></td>
+    <td><input data-f="note" value="${esc(it.note || '')}" aria-label="הערות" placeholder="הערות"></td>
+    <td><input data-f="val" inputmode="numeric" value="${esc(it.val || '')}" aria-label="שווי בשקלים" placeholder="₪" style="width:90px"></td>
+    <td><button class="x" aria-label="למחוק את ${esc(it.name)}">✕</button></td></tr>`).join('') : `<tr><td colspan="7" class="mut" style="padding:18px 6px">אין כאן כלום עדיין.</td></tr>`;
+  $('#rows').querySelectorAll('tr[data-id]').forEach(tr => {
+    const it = S.items.find(x => x.id === tr.dataset.id);
+    tr.querySelectorAll('[data-f]').forEach(el => el.onchange = () => {
+      const f = el.dataset.f;
+      if (f === 'st') setStage(it, el.value); else it[f] = el.value.trim();
+      save(); draw();
+    });
+    tr.querySelector('.x').onclick = () => { if (confirm(`למחוק את ${it.name}?`)) { S.items = S.items.filter(x => x !== it); save(); draw(); } };
+  });
+}
+function drawCh() {
+  const rows = Object.entries(CH).map(([k, l]) => {
+    const L = S.items.filter(i => i.ch === k), c = s => L.filter(i => i.h && i.h[s]).length;
+    return [l, c('sent'), c('replied'), c('call'), c('won')];
+  }).filter(r => r[1]);
+  $('#chs').innerHTML = rows.length ? rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}${r[1] ? ` <small class="mut">(${Math.round(r[2] / r[1] * 100)}%)</small>` : ''}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('') : `<tr><td colspan="5" class="mut">יתמלא אחרי הפניות הראשונות.</td></tr>`;
+}
+function drawMsgs() {
+  $('#msgs').innerHTML = Object.entries(M).map(([k, m]) => `<div class="msg"><header><h3><small>${m[1]}</small>${m[0]}</h3><button class="btn" data-k="${k}">להעתיק</button></header><pre>${esc(m[2])}</pre></div>`).join('');
+  $('#msgs').querySelectorAll('button').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(M[b.dataset.k][2]).catch(() => {}); b.textContent = 'הועתק'; setTimeout(() => b.textContent = 'להעתיק', 1400); });
+}
+function draw() { drawKpi(); drawDue(); drawRows(); drawCh(); }
+
+$('#aCh').innerHTML = Object.entries(CH).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+$('#add').onclick = () => {
+  const name = $('#aName').value.trim();
+  if (!name) { $('#aName').focus(); return; }
+  const it = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, who: $('#aWho').value.trim(), ch: $('#aCh').value, size: $('#aSize').value.trim(), note: $('#aNote').value.trim(), h: {}, fu: 0, st: 'todo', next: '' };
+  if ($('#aTodo').checked) it.next = ''; else setStage(it, it.ch === 'page' ? 'replied' : 'sent');
+  S.items.unshift(it); save();
+  ['#aName', '#aWho', '#aSize', '#aNote'].forEach(s => $(s).value = ''); $('#aName').focus();
+  draw();
+};
+$('#wPrev').onclick = () => { wOff--; drawKpi(); };
+$('#wNext').onclick = () => { if (wOff < 0) { wOff++; drawKpi(); } };
+$('#exp').onclick = async () => { await navigator.clipboard.writeText(JSON.stringify(S)).catch(() => {}); $('#exp').textContent = 'הועתק, להדביק בפתקים'; setTimeout(() => $('#exp').textContent = 'להעתיק גיבוי', 1800); };
+$('#imp').onclick = () => { const t = prompt('להדביק כאן את הגיבוי'); if (!t) return; try { const x = JSON.parse(t); if (!Array.isArray(x.items)) throw 0; S = x; save(); draw(); } catch (_) { alert('הגיבוי לא תקין'); } };
+
+const AGENTS = window.AGENTS || [];
+$('#agents').onclick = () => {
+  const have = new Set(S.items.map(i => i.name));
+  const add = AGENTS.filter(a => !have.has(a.name)).map(a => ({ id: Math.random().toString(36).slice(2, 10), name: a.name, who: a.kind, ch: 'agent', size: '', note: a.url, h: {}, fu: 0, st: 'todo', next: '' }));
+  S.items.push(...add); S.agentsAdded = true; save(); filter = 'todo'; draw();
+  $('#agents').textContent = add.length ? `נוספו ${add.length}` : 'כבר ברשימה';
+};
+if (!AGENTS.length) $('#agents').hidden = true;
+drawMsgs(); draw();
+</script>
+</body>
+</html>
