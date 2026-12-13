@@ -108,7 +108,8 @@ section{padding-top:44px}
   </section>
 
   <div class="foot">
-    <button class="btn" id="agents">להוסיף את רשימת הסוכנים</button>
+    <button class="btn" id="agents">להוסיף 20 סוכנים וחברות רווחה</button>
+    <button class="btn" id="emps">להוסיף 13 מעסיקים גדולים באזור</button>
     <button class="btn" id="exp">להעתיק גיבוי</button>
     <button class="btn" id="imp">לשחזר מגיבוי</button>
   </div>
@@ -271,14 +272,17 @@ $('#wNext').onclick = () => { if (wOff < 0) { wOff++; drawKpi(); } };
 $('#exp').onclick = async () => { await navigator.clipboard.writeText(JSON.stringify(S)).catch(() => {}); $('#exp').textContent = 'הועתק, להדביק בפתקים'; setTimeout(() => $('#exp').textContent = 'להעתיק גיבוי', 1800); };
 $('#imp').onclick = () => { const t = prompt('להדביק כאן את הגיבוי'); if (!t) return; try { const x = JSON.parse(t); if (!Array.isArray(x.items)) throw 0; S = x; save(); draw(); } catch (_) { alert('הגיבוי לא תקין'); } };
 
-const AGENTS = window.AGENTS || [];
-$('#agents').onclick = () => {
+function addList(list, ch, btn) {
   const have = new Set(S.items.map(i => i.name));
-  const add = AGENTS.filter(a => !have.has(a.name)).map(a => ({ id: Math.random().toString(36).slice(2, 10), name: a.name, who: a.kind, ch: 'agent', size: '', note: a.url, h: {}, fu: 0, st: 'todo', next: '' }));
-  S.items.push(...add); S.agentsAdded = true; save(); filter = 'todo'; draw();
-  $('#agents').textContent = add.length ? `נוספו ${add.length}` : 'כבר ברשימה';
-};
+  const add = list.filter(a => !have.has(a.name)).map(a => ({ id: Math.random().toString(36).slice(2, 10), name: a.name, who: a.kind, ch, size: '', note: a.url, h: {}, fu: 0, st: 'todo', next: '' }));
+  S.items.push(...add); save(); filter = 'todo'; draw();
+  btn.textContent = add.length ? `נוספו ${add.length}, הם ברשימה "לשלוח"` : 'כבר ברשימה';
+}
+const AGENTS = window.AGENTS || [], EMPS = window.EMPLOYERS || [];
+$('#agents').onclick = () => addList(AGENTS, 'agent', $('#agents'));
+$('#emps').onclick = () => addList(EMPS, 'li', $('#emps'));
 if (!AGENTS.length) $('#agents').hidden = true;
+if (!EMPS.length) $('#emps').hidden = true;
 drawMsgs(); draw();
 </script>
 </body>
