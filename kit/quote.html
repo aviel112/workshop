@@ -21,12 +21,12 @@ body{padding:32px 0 80px}
 .ph .meta{text-align:left;font-size:12.5px;color:#555}
 .to{margin-top:7mm;display:flex;justify-content:space-between;gap:10mm}
 .to b{font-size:17px}
-.paper h3{font-size:15px;margin-top:6mm;color:#a8823a;letter-spacing:.01em}
+.paper h3{font-size:15px;margin-top:5mm;color:#a8823a;letter-spacing:.01em}
 .paper ul{margin:2mm 5mm 0 0;padding:0}
 .paper li{margin-top:1mm}
 .ptbl{width:100%;border-collapse:collapse;margin-top:3mm}
 .ptbl th{text-align:right;font-size:12px;color:#666;font-weight:600;border-bottom:1.5px solid #111;padding:2mm 0}
-.ptbl td{padding:3mm 0;border-bottom:1px solid #ddd;vertical-align:top}
+.ptbl td{padding:2.4mm 0;border-bottom:1px solid #ddd;vertical-align:top}
 .ptbl td:last-child,.ptbl th:last-child{text-align:left;white-space:nowrap}
 .ptbl s{color:#999;margin-right:6px;font-size:.9em}
 .ptbl tr.tot td{border-bottom:0;font-weight:800;font-size:18px;padding-top:4mm}
@@ -48,6 +48,7 @@ body{padding:32px 0 80px}
     <div class="f"><label for="who">לכבוד</label><input id="who" placeholder="שם ותפקיד"></div>
     <div class="f"><label for="prod">מה</label><select id="prod"></select></div>
     <label class="chk"><input type="checkbox" id="launch" checked> מחיר השקה (3 הסדנאות הראשונות)</label>
+    <div class="f" id="extraF"><label for="extra">סדנאות נוספות באותו יום</label><select id="extra"><option value="0">אין</option><option value="1">עוד סדנה אחת (1,500 ₪)</option><option value="2">עוד שתיים (3,000 ₪)</option></select></div>
     <div class="f"><label for="ppl">משתתפים</label><input id="ppl" inputmode="numeric" placeholder="למשל 40"></div>
     <div class="f"><label for="when">מתי ואיפה</label><input id="when" placeholder="למשל: 14.1, משרדי החברה בתל אביב"></div>
     <div class="f"><label for="vat">מע״מ</label><select id="vat"><option value="plus">המחירים לא כוללים מע״מ</option><option value="incl">המחירים כוללים מע״מ</option><option value="exempt">עוסק פטור, אין מע״מ</option></select></div>
@@ -64,7 +65,7 @@ body{padding:32px 0 80px}
 <script>
 const $ = s => document.querySelector(s);
 const P = {
-  office: { t: 'סדנה במשרד, "כמה זה באמת?"', price: 2500, launch: 1800, inc: ['שעה אחת במשרדים שלכם, עד 80 משתתפים', 'משחק ניחושים עם מוצרים מהמטבחון שלכם, בקבוצות לפי שולחנות', 'חלק "צהריים בעבודה": מה לבחור בקפיטריה ובהזמנה למשרד', 'שאלות פתוחות', 'דף לכל עובד: רשימת 25 נשנושים, כל המספרים מהסדנה, והטבה אישית'], need: ['חדר עם מסך או מקרן וחיבור HDMI', 'שולחנות לקבוצות של 6–8', '20 דקות להתארגנות לפני'] },
+  office: { t: 'סדנה במשרד, "כמה זה באמת?"', price: 2500, launch: 1800, extra: 1500, inc: ['שעה אחת במשרדים שלכם, עד 80 משתתפים', 'משחק ניחושים עם מוצרים מהמטבחון שלכם, בקבוצות לפי שולחנות', 'חלק "צהריים בעבודה": מה לבחור בקפיטריה ובהזמנה למשרד', 'שאלות פתוחות', 'דף לכל עובד: רשימת 25 נשנושים, כל המספרים מהסדנה, והטבה אישית'], need: ['חדר עם מסך או מקרן וחיבור HDMI', 'שולחנות לקבוצות של 6–8', '20 דקות להתארגנות לפני'] },
   zoom: { t: 'סדנה בזום, "כמה זה באמת?"', price: 1500, launch: null, inc: ['שעה אחת בזום, ללא הגבלת משתתפים', 'משחק ניחושים בצ׳אט, עם ניקוד', 'חלק "צהריים בעבודה" ושאלות פתוחות', 'דף לכל עובד: רשימת 25 נשנושים, כל המספרים מהסדנה, והטבה אישית'], need: ['קישור לזום שנשלח לעובדים', 'מישהו מהצד שלכם שמנהל את ההשתקות'] },
   day: { t: 'תחנה ביום בריאות', price: 3500, launch: null, inc: ['עד 3 שעות של תחנה פעילה', 'משחק "כמה זה באמת?" בסבבים קצרים לכל מי שעובר', 'פרס קטן למי שמנחש בטווח של 10%', 'דף לכל משתתף: רשימת 25 נשנושים והטבה אישית'], need: ['שולחן ומסך או טלוויזיה', 'חיבור לחשמל'] },
   challenge: { t: 'אתגר 30 יום לחברה', price: 6000, launch: null, inc: ['סדנת פתיחה של שעה, "כמה זה באמת?", וכל משתתף בוחר יעד אישי', '4 שבועות: משימה שבועית בקבוצת וואטסאפ של החברה, ואני זמין לשאלות', 'מעקב שבועי אחרי העמידה ביעד', 'סדנת סיום: הכרזה על מי שעמד ביעד, תעודות ופרסים', 'סיכום מספרים בסוף: כמה השתתפו וכמה עמדו ביעד'], need: ['שני מועדים לסדנאות (פתיחה וסיום)', 'קבוצת וואטסאפ של המשתתפים, או אישור לפתוח אחת', 'פרסים לסיום (אפשר להמליץ)'] }
@@ -90,6 +91,8 @@ function draw() {
   $('#launch').closest('label').style.display = p.launch ? '' : 'none';
   const useL = p.launch && $('#launch').checked;
   const price = useL ? p.launch : p.price;
+  $('#extraF').style.display = p.extra ? '' : 'none';
+  const ex = p.extra ? +$('#extra').value : 0, total = price + (ex ? ex * p.extra : 0);
   const vat = $('#vat').value, co = $('#co').value.trim(), who = $('#who').value.trim(), ppl = $('#ppl').value.trim(), when = $('#when').value.trim();
   const vatLine = vat === 'plus' ? 'המחירים לא כוללים מע״מ' : vat === 'incl' ? 'המחיר כולל מע״מ' : 'עוסק פטור, אין מע״מ';
   $('#paper').innerHTML = `
@@ -100,7 +103,8 @@ function draw() {
     <h3>מה מקבלים</h3><ul>${p.inc.map(x => `<li>${x}</li>`).join('')}</ul>
     <table class="ptbl"><thead><tr><th>פירוט</th><th>מחיר</th></tr></thead><tbody>
       <tr><td><b>${p.t}</b>${useL ? '<br><span style="font-size:12.5px;color:#666">מחיר השקה לשלוש החברות הראשונות. בתמורה: המלצה קצרה ואישור לצלם קטע מהסדנה</span>' : ''}</td><td><bdi>${nf(price)} ₪</bdi>${useL ? ` <s><bdi>${nf(p.price)} ₪</bdi></s>` : ''}</td></tr>
-      <tr class="tot"><td>סה״כ</td><td><bdi>${nf(price)} ₪</bdi></td></tr></tbody></table>
+      ${ex ? `<tr><td><b>${ex === 1 ? 'סדנה נוספת באותו יום' : ex + ' סדנאות נוספות באותו יום'}</b> <span style="font-size:12.5px;color:#666">· לצוות, משמרת או סניף נוסף</span></td><td><bdi>${nf(ex * p.extra)} ₪</bdi></td></tr>` : ''}
+      <tr class="tot"><td>סה״כ</td><td><bdi>${nf(total)} ₪</bdi></td></tr></tbody></table>
     <p style="font-size:12.5px;color:#666;margin-top:2mm">${vatLine} · ${esc($('#pay').value.trim())}</p>
     ${$('#perk').checked ? `<div class="note"><b>הטבה לעובדים:</b> כל עובד שמשתתף מקבל חודש ראשון של ליווי אישי ב-500 ₪ במקום 800 ₪. אין התחייבות של החברה.</div>` : ''}
     <h3>מה צריך מכם</h3><ul>${p.need.map(x => `<li>${x}</li>`).join('')}</ul>
